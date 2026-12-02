@@ -23,6 +23,14 @@ Module 6 this file is a prompt library built from your own questions.
 
 ### 1.
 
+merge it to my main repo
+
 ### 2.
+
+Based on what you  found out about Rook Dispatch,  
+1) tell me what is rook, who are their clients ?
+2) share with me anything important that i should address urgently or requires my attention?
+3) Who are the people i need to know and talk to?
+Output it in a structure, organized and clear format
 
 ### 3.

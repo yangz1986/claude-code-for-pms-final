@@ -124,3 +124,8 @@ Both read and write the shared Responder Availability Record. Dispatch writes it
 ### Repo pointers
 - `00-rook/code/dispatch-routing/`: routing code (routing, offer, availability, history, config) + CHANGELOG.
 - Module folders `01-`–`06-` each have a `prompts.md`. Briefs as text are in `06-sidekicks/briefs/`.
+
+- The 4.2 comment thread and Priya's handoff mattered most. The thread ends 28 Aug with no follow-up, so it's unknown whether the planned regroup happened or the problems are still live (today is Dec 2026).
+- Suggested first conversations: Marcus + Wen Li (routing question, how ranking works), Nadia + Ravi (ticket trend, official acceptance numbers), Helen (which roadmap items are still committed).
+- Still open: Marcus's routing question, official acceptance numbers, Availability Confidence status, an owner for the stale roadmap.
+- Repo is Public. Work is saved on `main`.
