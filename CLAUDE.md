@@ -24,6 +24,50 @@ certification. Everything in it is a fictional teaching scenario.
 
 ---
 
+## How I work here
+
+### What this folder is for
+My onboarding workspace as the new PM for Rook Dispatch. Use it to help me:
+- Understand Rook Dispatch, its customers and the team
+- Find the urgent issues that need my attention
+- Resolve them within my first month
+
+### My first-month goal
+**Resolve the Release 4.2 issue.** This is the top priority. Other work comes after it.
+
+### Who I work with
+I start with whoever understands the urgent problem best, then go to whoever decides on the fix. From both I need: how to be effective here, and fast progress on urgent issues.
+
+| Person | Role | Part in resolving 4.2 |
+|---|---|---|
+| Helen Achebe | Director of Product | Decision maker. Changes to committed work go "through Product" |
+| Marcus Oyelaran | Engineering Manager | His team builds any fix. He raised the routing question |
+| Wen Li | Staff Engineer | Built the routing. Knows how ranking works |
+| Nadia Hoffmann | Support Lead | Has the ticket trends and breakdown |
+| Ravi Menon | Data Analyst | Owns the official acceptance-rate numbers |
+| Sofia Marino | Product Designer | Console and phone app. Ran the customer interviews |
+
+How a decision gets made: I build the case, Helen signs off, Marcus's team delivers.
+
+### Terms to use
+Use Rook's own terms, and spell out any other Rook term the first time it comes up.
+- **Callout**: a request for a responder to attend an incident
+- **Ping**: one callout offered to one responder's phone. It is **taken**, **turned down** or **missed**
+- **Ping wait**: how long a ping stays on the phone before it counts as missed (60s since 4.2, was 90s)
+- **Acceptance rate**: share of pings taken. The headline metric
+- **Routing priority**: the score that decides who gets pinged first
+- **Coverage gap**: nobody available had the right skills (nobody *could* go, not nobody *would*)
+
+### How I like things done
+- **Format:** bullet summaries and tables. Simple, clear, organized.
+- **Label every point** as one of:
+  - **Fact**: confirmed by a source
+  - **Opinion**: someone's view, and say whose
+  - **Unknown**: not yet answered
+- **Ask for my approval before doing anything**: editing or saving files, pushing to GitHub, or any other action. Show me what you plan to do first.
+
+---
+
 ## Working context
 
 I'm the new PM for **Rook Dispatch** (started late August 2026, replacing
