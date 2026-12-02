@@ -26,4 +26,101 @@ certification. Everything in it is a fictional teaching scenario.
 
 ## Working context
 
-_You'll fill this in during Module 1._
+I'm the new PM for **Rook Dispatch** (started late August 2026, replacing
+Priya Raghunathan, who left 21 Aug 2026 with no overlap). Sources: rook-wiki
+(About Rook, Glossary, Team directory, Releases, Q3 roadmap, Product briefs)
+and `00-rook/company/notes/handoff-from-priya.docx`.
+
+### The company
+- Rook Industries sells coordination and provisioning software to
+  independently operating masked responders and the handlers and
+  quartermasters who support them. Publicly it presents as a logistics and
+  workforce-coordination vendor for emergency services.
+- 241 staff, HQ at Site Aleph (ice-shelf research station). Offices in
+  Berlin, Singapore and Cornwall. Mostly remote.
+- Subscription priced per active responder. Monthly release train, 4.x numbering.
+- **Confidentiality is contractual:** no cover-to-legal identity mapping
+  is ever stored, and nobody tries to work one out. Read Security Policy 4.1
+  before designing anything that touches responder records.
+
+### The products
+| Product | What it does | Main users |
+| --- | --- | --- |
+| **Rook Dispatch** (mine, flagship) | Availability, proximity, who gets pinged for a callout, and whether they take it | Handlers (console, desktop only); responders (phone) |
+| **Rook Supply** | Requisitions, maintenance, field failure reports | Handlers, quartermasters |
+Both read and write the shared Responder Availability Record. Dispatch writes it and Supply reads it.
+
+### The people (Dispatch team; 4.2 comments use these roles)
+| Role in comments | Name | Location | Notes |
+| --- | --- | --- | --- |
+| Engineering manager | Marcus Oyelaran | Site Aleph | Runs Dispatch eng. Priya: "start here", straight talker, can pull rough numbers |
+| Staff engineer | Wen Li | Berlin | Built the routing (who gets pinged). Only real source on how ranking works, since there's no doc. Was away 14–24 Aug |
+| Product designer | Sofia Marino | Site Aleph | Console and phone app. Ran the September interviews |
+| Support lead | Nadia Hoffmann | Berlin | Owns tickets. Hears handler pain first. Priya suggested a standing 15 min |
+| Director of Product | Helen Achebe | Site Aleph | My director. Owns roadmap and commitments |
+| Data analyst | Ravi Menon | Singapore | Owns the official weekly acceptance-rate numbers |
+| (former PM) | Priya Raghunathan | — | Left 21 Aug. Marcus has her number |
+
+### Vocabulary (Rook-specific meanings)
+- **Responder**: takes callouts. Not an employee. In the system only as capability tags and availability.
+- **Handler**: looks after a responder or a small group of them. Usually the person actually using the product.
+- **Quartermaster**: owns equipment stock and approvals (Supply).
+- **Cover identity**: a responder's public persona. Rook never maps it to a legal identity.
+- **Callout**: a request to attend an incident, and the unit of work in Dispatch.
+- **Ping**: one callout offered to one responder's phone. Outcomes: **taken**, **turned
+  down**, or **missed** (the ping wait ran out). Turned down and missed are recorded separately,
+  and both pass the callout on.
+- **Ping wait**: how long a ping stays on the phone before it counts as missed. Set per release and the same for everyone.
+- **Acceptance rate**: share of pings taken. This is the headline metric. **Time-to-accept**: median
+  seconds from ping to taken.
+- **Coverage gap**: no available responder had the required tags. This means nobody *could*
+  go, which is different from low acceptance, where nobody *would*.
+- **Routing priority**: the score that ranks responders. Inputs are proximity (travel time),
+  availability, capability match, and recent acceptance history. Turning down or missing a ping lowers
+  a responder's place for later callouts.
+- **Capability tags**: flight, structural-entry, hazmat-tolerant, cold-weather, aquatic,
+  crowd-management, de-escalation.
+- **Mutual aid / shared cover**: responders covering for each other across areas. Not supported today. Q4 exploration.
+- Supply terms: **requisition**, **field failure report**, **service interval**.
+
+### Releases
+- **4.0** (7 Apr 2026): new console navigation, responder profile redesign, routing override audit log.
+- **4.1** (16 Jun): proximity uses a travel-time estimate, bulk callout, better phone push reliability.
+- **4.2** (12 Aug): change to who gets pinged (proximity weighted up relative to recent
+  acceptance history), ping wait cut from 90s to 60s, console filters persist, three defect fixes.
+
+### Where things stand: 4.2 (facts from the page and the handoff, no conclusions)
+- Shipped clean (Marcus). Since then fewer pings are taken and callout tickets
+  are running about 3x normal (Nadia, 18 Aug). Two ticket themes, split about 2/3 to 1/3 (26 Aug):
+  "phone never goes off anymore" and "gone before I could answer". Nadia linked
+  the second theme to the 60s ping wait and said she couldn't explain the first. A handler emailed
+  support directly, which almost never happens.
+- Open question from Marcus (14 Aug), still unanswered on the page: was the routing change
+  *meant* to apply to responders who've been turning jobs down, or did it "just fall out that way"? He said
+  the config doesn't distinguish between them. Wen Li said she'd look after 24 Aug, and there is no follow-up on the page.
+- Priya's view, in the handoff and the comments: it's mostly an August seasonal dip, two changes shipped at
+  once, look at it properly in September, don't revert. This is her opinion. It hasn't been checked against data.
+- Only "rough" numbers have been offered (by Marcus). Ravi's official weekly numbers don't appear in the thread.
+- Marcus and Nadia agreed (28 Aug) to give the new PM a week, then regroup on 4.2. Nadia
+  is holding a ticket breakdown.
+
+### Where things stand: roadmap and briefs
+- The Q3 roadmap was last reviewed 30 Jun and still lists Priya as owner of every item.
+- Committed to 4.2: change to who gets pinged (shipped), ping timeout tuning (shipped as the
+  90→60s cut), **Availability Confidence** (a confidence score next to stated availability), which is
+  **not in the 4.2 release notes** but is still marked Committed.
+- Committed to 4.3: requisition approval chains (Supply). Exploring for Q4: handler phone app, shared cover.
+- Handoff asks: (1) talk to Helen about which items squeezed out of 4.2 are still Q3 commitments
+  (that conversation never happened); (2) write the missing doc on how Dispatch decides who gets
+  pinged; (3) expect filter-persistence tickets, which Priya called cosmetic noise.
+- Briefs vs. reality:
+  - *Bulk Callout* (Jan): says nobody has picked it up yet, but it shipped in 4.1.
+  - *Routing Override Audit Log* (Mar): says it's ready to build, but it shipped in 4.0.
+  - *Handler Phone App* (8 Sep): owned by Sofia, exploring, not staffed, scope limited to
+    notifications, status view and one-tap contact. The roadmap still names Priya as owner.
+  - *Requisition Approval Chains* (Jul, Supply team): the core ask is a 2nd approval over $2,000,
+    with a lot of scope creep tacked on and phasing TBD.
+
+### Repo pointers
+- `00-rook/code/dispatch-routing/`: routing code (routing, offer, availability, history, config) + CHANGELOG.
+- Module folders `01-`–`06-` each have a `prompts.md`. Briefs as text are in `06-sidekicks/briefs/`.
