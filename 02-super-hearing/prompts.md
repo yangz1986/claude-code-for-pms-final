@@ -53,6 +53,9 @@ based on what we have discussed and you shared for LAB B: support tickets, help 
 ### 13.
 shorthen and summarize the answer
 
+### 14.
+lets now move to LAB C: Compare the interview  (LAB A) and support ticket (LAB B) results. Help  me to compare both of it to check for its consistency and if they same messaging is being provided by the  customer that have used Rook Dispatch 4.2. let me know if anything should be added. If there is any discrepancy in the analysis, tell me which one you believe is the better source of truth and I will decide with one to follow.
+
 ---
 
 ## What I found
@@ -61,4 +64,4 @@ shorthen and summarize the answer
 
 **Lab B, the tickets:** Based on the tickets, here is what we found: since 4.2, pings move on before responders can answer (11 responders), and 4 responders have gone almost silent even though their settings are correct. Ticket volume is about 3.6x normal, and no ticket explains why.
 
-**Lab C, both piles:** The trouble with 4.2 is ___.
+**Lab C, both piles:** The trouble with 4.2 is that pings move on before responders can answer (at least 13 responders), and 4 responders have gone almost silent and 2 more have dropped, while others are overloaded. The interviews and the tickets agree, and the cause is unknown.
