@@ -15,16 +15,34 @@ comparison of the two. It then saves your work to GitHub.
 ---
 
 ### 1.
+where do we have information about customers interviews
 
 ### 2.
+is there any other interview aside from what you have discovered that will help me?
 
 ### 3.
+help to to verify and categorize if the interview feedbacks are related to 4.2 or not
+
+### 4.
+yes run the same check across all 16 responders
+
+### 5.
+Interview me to test my knowledge if i truly know what the interviews says about the feedbacks given by the customer on the rook dispatch 4.2 release. ask about 5 interview question
+
+### 6.
+dont interview me, give me the answer
+
+### 7.
+i need to present and convince my team on the issue on Rook Dispatch 4.2 based on the interview data. prepare a summary of the analysis that can help me achieve this on what we have discussed. Do what you need (Categorize, authenticity validity, etc) that can help me achieve my outcome in your presentation. Present it in a table format that is simple, easy to read and convince my team.
+
+### 8.
+help me to answer this base on our conversation earlier, BAsed on the interviews, the trouble with 4.2 is .... ? Only give the answers that are facts
 
 ---
 
 ## What I found
 
-**Lab A, the interviews:** Based on the interviews, the trouble with 4.2 is ___.
+**Lab A, the interviews:** Based on the interviews, the trouble with 4.2 is that callouts go to someone else before responders can answer them, and some responders get almost no callouts while others get too many in the same week.
 
 **Lab B, the tickets:** Based on the tickets, here is what we found: ___.
 

@@ -173,3 +173,8 @@ Both read and write the shared Responder Availability Record. Dispatch writes it
 - Suggested first conversations: Marcus + Wen Li (routing question, how ranking works), Nadia + Ravi (ticket trend, official acceptance numbers), Helen (which roadmap items are still committed).
 - Still open: Marcus's routing question, official acceptance numbers, Availability Confidence status, an owner for the stale roadmap.
 - Repo is Public. Work is saved on `main`.
+- Module 2: the only customer interviews are 4 handler calls (Sofia, 2–5 Sep 2026) in rook-wiki → Research → Customer interviews. They were console research; the 4.2 problems came up unprompted.
+- Interview finding (Lab A): callouts go to someone else before responders can answer (Aunt Dot, Mr. Ambrose, Halloran), and some responders get almost no callouts while others get too many (Aunt Dot, Kip).
+- Ping data (rook-database, 29 Jun–6 Sep) backs this up: missed pings rose for all 16 responders (2.3% → 18.0% after 12 Aug); 4 responders went from ~12 to 0–1 pings/week (Vesper, Meteor Mite, Farlight, The Undertow) while 10 got busier; total pings stayed flat (~170/week). Unofficial acceptance 76.6% → 64.0%, not Ravi's numbers.
+- Before 4.2, those 4 quiet responders' turn-down rates (15–29%) were in the same range as everyone else's. Why they were ranked down is still unknown (Marcus's question for Wen Li).
+- Still to do in Module 2: Lab B (support tickets) and Lab C (both piles). Check whether Farlight's and The Undertow's handlers filed tickets.
