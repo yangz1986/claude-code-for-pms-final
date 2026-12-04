@@ -38,12 +38,27 @@ i need to present and convince my team on the issue on Rook Dispatch 4.2 based o
 ### 8.
 help me to answer this base on our conversation earlier, BAsed on the interviews, the trouble with 4.2 is .... ? Only give the answers that are facts
 
+### 9.
+starting now, lets work on LAB B Support tickets. Make sure to treat it separate/unique from our LAB A Interview questions. Tell me where i can view all support ticket and what the support tickets says about rook dispatch 4.2. be as details as you can and make no assumption. Ask me any questions if you were to assume.
+
+### 10.
+counter after. count them under theme A, affected responder 4. no
+
+### 11.
+help me to present the finding in LAB A: interview and LAB B: Support tickets side by side. I would like to see if the issue with rook dispatch 4.2 between LAB A & LAB B will result in the same customer feedback conclusion and if there is consistency on it so that i can decide on the proper solution to address it
+
+### 12.
+based on what we have discussed and you shared for LAB B: support tickets, help  me to asnwer this question "Based on the tickets, here is what we found ".
+
+### 13.
+shorthen and summarize the answer
+
 ---
 
 ## What I found
 
 **Lab A, the interviews:** Based on the interviews, the trouble with 4.2 is that callouts go to someone else before responders can answer them, and some responders get almost no callouts while others get too many in the same week.
 
-**Lab B, the tickets:** Based on the tickets, here is what we found: ___.
+**Lab B, the tickets:** Based on the tickets, here is what we found: since 4.2, pings move on before responders can answer (11 responders), and 4 responders have gone almost silent even though their settings are correct. Ticket volume is about 3.6x normal, and no ticket explains why.
 
 **Lab C, both piles:** The trouble with 4.2 is ___.
