@@ -185,3 +185,9 @@ Both read and write the shared Responder Availability Record. Dispatch writes it
 - Handlers' own ping counts in 16 "gone quiet" tickets match rook-database within 1–2 pings, so ticket numbers are reliable.
 - Source of truth used: tickets for how widespread, interviews for overload and customer experience, ping data to settle disagreements.
 - Vesper, Meteor Mite, The Gale and Sgt. Bulwark have no tickets, so ticket counts undercount. Still needed: responders' own voice, Rook's replies to 83 open tickets, Ravi's official numbers, anything after 7 Sep, and the cause (Wen Li).
+- Module 3 (rook-database `pings`, `support_tickets`): the number to defend is missed pings 2.3% → 18.0% for all 16 responders, with total pings flat (~170/week). Don't lead with acceptance (76.6% → 64.0%) until Ravi confirms it.
+- Pings back up the tickets: both themes start the week of 12 Aug, and 15 of 15 handler day counts ("not gone off in 6 days") match the ping log exactly. Tickets undercount (no tickets for Vesper, Meteor Mite, or any responder who got busier).
+- Three patterns after 4.2, not two: Lost (Vesper, Farlight, The Undertow, Meteor Mite, ~12 → 0–1 pings/week), Dipped (Corporal Ashgrove, Halfmoon, −27–30%), Gained (the other 10; The Gale +62%, Sgt. Falkirk +60%).
+- Before 4.2 Vesper had a better record than The Gale (81% taken vs 78%). The 4 Lost responders each missed 4–5 pings in 12–16 Aug; nobody else missed more than 3.
+- Opinion, not confirmed: misses under the 60s ping wait lowered routing priority and caused a spiral. It doesn't explain the Dipped two (only 1–2 early misses) or The Drift (40% early misses, still gained). Questions for Wen Li: do misses count against priority, and what ranked down Corporal Ashgrove and Halfmoon?
+- The responder I picked: Vesper
