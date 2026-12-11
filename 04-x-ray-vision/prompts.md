@@ -26,6 +26,6 @@ It then saves your work to GitHub.
 
 **Lab A, the code:** Our theory for what is happening to responders is a miss spiral: under the 60s ping wait, missed pings count exactly like turn-downs and the score never recovers over time, so the four responders who missed several pings early on (Vesper, Farlight, The Undertow, Meteor Mite) sank to the bottom of the list and stopped getting pings, because `offer.py` and `history.py` take −0.12 off for a miss (same as a turn-down) and only a taken ping raises the score, and replaying the ping log through those rules drops those four from 0.84–1.00 to 0.00, matching their fall from ~12 pings/week to 0–1.
 
-**Lab B, Marcus's question:** Our answer to Marcus is ___, because ___.
+**Lab B, Marcus's question:** Our answer to Marcus is that it most likely fell out that way rather than being a decision, because the 4.2 release notes say the change was meant to help wide-area responders by weighting proximity up (and it actually made recent acceptance count less, 0.40 → 0.25), while the harm comes from an older rule in `history.py` that counts a missed ping the same as a turn-down and never recovers, which the 60s ping wait set off far more often (missed pings 2.3% → 18.0%); Wen Li still needs to confirm nobody intended it.
 
 **Lab C, how the code scores responders:** Our verdict on what the code does to responders is ___, because ___.
