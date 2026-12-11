@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: Getting Vesper pinged again</title>
+<style>
+  :root {
+    --ink: #1d2330; --muted: #5b6475; --line: #d9dde5; --bg: #f5f6f8; --card: #fff;
+    --bad: #b3261e; --bad-bg: #fbeae9; --good: #1e6b3a; --good-bg: #e7f4ec;
+    --accent: #2b4c9b; --accent-bg: #e8eefb; --warn: #8a5a00; --warn-bg: #fdf3dc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 20px 28px 8px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 28px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: none; padding: 9px 16px; font: inherit; cursor: pointer; color: var(--muted); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  label.toggle { display: inline-flex; gap: 8px; align-items: center; background: var(--card); border: 1px dashed var(--warn); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 6px; }
+  .tag.later { background: var(--warn-bg); color: var(--warn); }
+  .tag.real { background: var(--accent-bg); color: var(--accent); }
+  .tag.illus { background: var(--warn-bg); color: var(--warn); }
+  main { display: grid; grid-template-columns: 330px 1fr; gap: 24px; padding: 8px 28px 24px; align-items: start; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+
+  /* Phone */
+  .phone { width: 300px; margin: 0 auto; background: #11151d; border-radius: 38px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .screen { background: #fafbfc; border-radius: 26px; min-height: 560px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+  .notch { width: 90px; height: 6px; background: #11151d; border-radius: 4px; margin: -8px auto 4px; }
+  .who { display: flex; justify-content: space-between; align-items: center; }
+  .who b { font-size: 18px; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 20px; background: var(--good-bg); color: var(--good); font-weight: 600; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .stat .big { font-size: 30px; font-weight: 700; }
+  .stat small { color: var(--muted); }
+  .ping { border-radius: 14px; padding: 14px; background: var(--accent); color: #fff; display: none; }
+  .ping.show { display: block; }
+  .ping.missed { background: #6b7280; }
+  .ping.taken { background: var(--good); }
+  .ping.down { background: #7a4b00; }
+  .count { font-size: 34px; font-weight: 700; }
+  .ring { height: 6px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .ring i { display: block; height: 100%; background: #fff; width: 100%; }
+  .notice { display: none; border-radius: 14px; padding: 12px; background: var(--warn-bg); color: var(--warn); border: 1px dashed var(--warn); font-size: 14px; }
+  .notice.show { display: block; }
+  .quiet { color: var(--muted); text-align: center; font-size: 13px; margin-top: auto; }
+
+  /* Right side */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
+  .panel h2 { font-size: 16px; margin: 0 0 10px; }
+  .story { display: flex; gap: 14px; align-items: flex-start; }
+  .story .step { font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+  .story p { margin: 0; }
+  .nav { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  button.btn { border: 1px solid var(--line); background: var(--card); padding: 8px 14px; border-radius: 9px; font: inherit; cursor: pointer; }
+  button.btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.btn:disabled { opacity: .4; cursor: default; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  tr.me td { background: var(--accent-bg); font-weight: 700; }
+  .meter { height: 10px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+  .log { font-size: 13px; color: var(--muted); max-height: 150px; overflow: auto; margin: 8px 0 0; padding-left: 18px; }
+  .rules { font-size: 13px; color: var(--muted); }
+  .rules b { color: var(--ink); }
+  .console { border: 1px dashed var(--warn); background: var(--warn-bg); border-radius: 12px; padding: 12px; display: none; font-size: 14px; }
+  .console.show { display: block; }
+  .out { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .out { grid-template-columns: 1fr; } }
+  .out ul { margin: 0; padding-left: 18px; }
+  .mode-today .fixonly { display: none; }
+  .mode-fix .todayonly { display: none; }
+  .headline { font-weight: 700; }
+  .headline.bad { color: var(--bad); }
+  .headline.good { color: var(--good); }
+  footer { padding: 0 28px 28px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body class="mode-today">
+
+<header>
+  <h1>Getting Vesper pinged again: clickable prototype</h1>
+  <p class="sub">For Helen Achebe · goes with <code>05-super-speed/brief.md</code> · Rook Dispatch, Dec 2026. A <b>ping</b> is one callout offered to one responder's phone. <b>Routing priority</b> is the score that decides who gets pinged first.</p>
+</header>
+
+<div class="bar">
+  <div class="seg" role="tablist">
+    <button id="mTodayBtn" class="on" onclick="setMode('today')">Today (4.2)</button>
+    <button id="mFixBtn" onclick="setMode('fix')">With the fix (must-haves #1–3)</button>
+  </div>
+  <label class="toggle"><input type="checkbox" id="nice" onchange="render()"> Show the drop <span class="tag later">Nice to have · later, not in this release</span></label>
+</div>
+
+<main>
+  <!-- Phone -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="who"><b>Vesper</b><span class="pill">Available</span></div>
+        <div class="stat">
+          <small>Pings this week</small>
+          <div class="big" id="phPings">12</div>
+          <small id="phPingsNote">About the same as before 4.2</small>
+        </div>
+        <div class="ping" id="pingCard">
+          <div style="font-size:13px;opacity:.85">New callout · structural-entry</div>
+          <div class="count" id="pingCount">60s</div>
+          <div class="ring"><i id="pingRing"></i></div>
+          <div id="pingMsg" style="margin-top:8px;font-size:14px">Tap to take it</div>
+        </div>
+        <div class="notice" id="phNotice"></div>
+        <div class="quiet" id="phQuiet"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side -->
+  <div>
+    <div class="panel">
+      <h2>Vesper's story <span class="todayonly tag real">today's real rules</span><span class="fixonly tag illus">illustrative fix values</span></h2>
+      <div class="story">
+        <div class="step" id="stepNo">Step 1 of 6</div>
+        <p id="storyText"></p>
+      </div>
+      <div class="nav">
+        <button class="btn" id="backBtn" onclick="go(-1)">← Back</button>
+        <button class="btn primary" id="nextBtn" onclick="go(1)">Next →</button>
+        <button class="btn" onclick="restart()">Restart story</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>Who gets pinged first (one callout near Vesper)</h2>
+        <table>
+          <thead><tr><th>#</th><th>Responder</th><th>Routing priority</th></tr></thead>
+          <tbody id="rankBody"></tbody>
+        </table>
+        <p class="rules" style="margin:8px 0 0">A responder is only pinged if everyone above them didn't take it. Other responders' scores are held fixed so you can see Vesper move.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Vesper's "do you usually say yes?" score</h2>
+        <div style="display:flex;justify-content:space-between"><span id="accVal" class="headline">0.96</span><span class="rules">0 to 1</span></div>
+        <div class="meter"><i id="accBar"></i></div>
+        <div class="console" id="console" style="margin-top:12px">
+          <b>Handler console</b> <span class="tag later">later</span><br>
+          <span id="consoleText"></span>
+        </div>
+        <h2 style="margin-top:14px">Try it yourself</h2>
+        <div class="nav" style="margin-top:0">
+          <button class="btn" onclick="act('taken')">Take ping</button>
+          <button class="btn" onclick="act('down')">Turn down</button>
+          <button class="btn" onclick="act('missed')">Miss ping (60s ran out)</button>
+          <button class="btn" onclick="act('day')">A day passes</button>
+        </div>
+        <ol class="log" id="log"></ol>
+      </div>
+    </div>
+
+    <div class="panel rules">
+      <h2>Rules in this mode</h2>
+      <div class="todayonly">
+        <span class="tag real">real, from the code</span> Taken <b>+0.08</b> · Turned down <b>−0.12</b> · Missed <b>−0.12</b> (same as a "no") · A day passes: <b>no change</b>, the score never recovers on its own (<code>history.py</code>, <code>offer.py</code>).
+      </div>
+      <div class="fixonly">
+        <span class="tag illus">illustrative, Wen Li and Marcus to agree</span> Taken <b>+0.08</b> · Turned down <b>−0.12</b> · Missed <b>−0.02</b> (#1 a miss is not a "no") · A day passes: <b>+0.05 back toward 0.50</b> if below it (#2 scores recover) · Launch day: Vesper and the other 3 stuck responders <b>reset to 0.50</b> (#3 one-off reset).
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Not in this prototype or this release</h2>
+      <div class="out">
+        <ul>
+          <li>Changing the 60s ping wait. A separate decision, which needs Ravi's time-to-accept data.</li>
+          <li>Proximity weighting (0.60) and overloaded responders (The Gale +62%).</li>
+          <li>The Dipped two (Corporal Ashgrove, Halfmoon). The cause isn't confirmed.</li>
+          <li>Handler phone app, shared cover, Availability Confidence.</li>
+        </ul>
+        <ul>
+          <li><b>Unknown:</b> Vesper's real stored score. Ours is a rebuild from the ping log, so Wen Li needs to confirm.</li>
+          <li><b>Unknown:</b> whether "miss = no" was ever intended. Wen Li needs to confirm.</li>
+          <li><b>Unknown:</b> the exact miss penalty and recovery speed. Wen Li and Marcus need to agree these.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Ranking and "pings this week" are simplified to show the effect: only Vesper's score changes, and pings per week come from Vesper's place on the list. The real routing also uses travel time and skills. Real data points: Vesper went from 0.96 to 0.00 in our rebuild, and from about 12 pings a week to 0–1 (rook-database, 29 Jun–6 Sep 2026).
+</footer>
+
+<script>
+  // Other responders' total routing priority, held fixed (illustrative).
+  const OTHERS = [
+    ["The Gale", 0.78], ["Sgt. Falkirk", 0.74], ["Nightwell", 0.70],
+    ["Stormwrack", 0.66], ["Captain Vantage", 0.62], ["The Longcast", 0.60]
+  ];
+  // Vesper's total = proximity and skills part (held fixed) + 0.25 x score.
+  const VESPER_BASE = 0.57;
+  const PINGS_BY_RANK = [14, 12, 10, 6, 3, 1, 0];
+
+  const RULES = {
+    today: { taken: 0.08, down: -0.12, missed: -0.12, recover: 0 },
+    fix:   { taken: 0.08, down: -0.12, missed: -0.02, recover: 0.05 }
+  };
+
+  const STORIES = {
+    today: [
+      { acc: 0.96, ping: null, text: "<b>12 Aug, release day.</b> Vesper has a strong record (81% of pings taken) and sits near the top of the list, getting about 12 pings a week." },
+      { acc: 0.96, ping: "count", text: "<b>A ping arrives.</b> The ping wait is now 60 seconds, down from 90. Vesper is mid-task and can't reach the phone in time." },
+      { acc: 0.84, ping: "missed", text: "<b>Missed.</b> The 60 seconds ran out and the ping went to the next person. The code counts this exactly like a \"no\": <b>−0.12</b>." },
+      { acc: 0.36, ping: null, text: "<b>12–16 Aug.</b> More misses in the first days. Each one costs −0.12, the same as turning a callout down. Vesper drops down the list." },
+      { acc: 0.00, ping: null, text: "<b>Late August.</b> The score hits <b>0.00</b>. Vesper is now last, so pings almost never reach the phone, and there's no ping to take to earn the score back." },
+      { acc: 0.00, ping: null, text: "<b>Weeks later.</b> Nothing changes. The score never recovers on its own. Vesper is still marked available and gets 0–1 pings a week, and <b>nobody is told why</b>." }
+    ],
+    fix: [
+      { acc: 0.50, ping: null, text: "<b>Launch day (#3 one-off reset).</b> Vesper's score is reset from 0.00 to 0.50. Vesper is back in the middle of the list and pings start arriving again." },
+      { acc: 0.50, ping: "count", text: "<b>A ping arrives.</b> The ping wait is still 60 seconds (not changed in this release). Vesper can't reach the phone in time." },
+      { acc: 0.48, ping: "missed", text: "<b>Missed (#1 a miss is not a \"no\").</b> The ping still goes to the next person so the callout is covered, but a miss costs only <b>−0.02</b>, not −0.12." },
+      { acc: 0.50, ping: null, text: "<b>A day passes (#2 scores recover).</b> Vesper's score drifts back toward 0.50 while Vesper is available. A bad day isn't permanent." },
+      { acc: 0.66, ping: "taken", text: "<b>Vesper takes pings again.</b> Each one taken adds +0.08, and Vesper climbs the list." },
+      { acc: 0.82, ping: null, text: "<b>Two weeks later.</b> Vesper is back near the top and back to about 12 pings a week, which is the brief's success measure." }
+    ]
+  };
+
+  let mode = "today", step = 0, acc = STORIES.today[0].acc, log = [], timer = null;
+
+  function clamp(x) { return Math.max(0, Math.min(1, Math.round(x * 100) / 100)); }
+  function vesperTotal() { return VESPER_BASE + 0.25 * acc; }
+  function rank() {
+    const all = OTHERS.map(([n, s]) => ({ n, s })).concat([{ n: "Vesper", s: vesperTotal(), me: true }]);
+    all.sort((a, b) => b.s - a.s);
+    return all;
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.body.className = "mode-" + m;
+    document.getElementById("mTodayBtn").classList.toggle("on", m === "today");
+    document.getElementById("mFixBtn").classList.toggle("on", m === "fix");
+    restart();
+  }
+
+  function restart() { step = 0; log = []; applyStep(); }
+  function go(d) { step = Math.max(0, Math.min(STORIES[mode].length - 1, step + d)); applyStep(); }
+
+  function applyStep() {
+    const s = STORIES[mode][step];
+    acc = s.acc;
+    document.getElementById("storyText").innerHTML = s.text;
+    document.getElementById("stepNo").textContent = "Step " + (step + 1) + " of " + STORIES[mode].length;
+    document.getElementById("backBtn").disabled = step === 0;
+    document.getElementById("nextBtn").disabled = step === STORIES[mode].length - 1;
+    showPing(s.ping);
+    render();
+  }
+
+  function showPing(kind) {
+    const card = document.getElementById("pingCard"), cnt = document.getElementById("pingCount"),
+          ring = document.getElementById("pingRing"), msg = document.getElementById("pingMsg");
+    clearInterval(timer);
+    card.className = "ping";
+    if (!kind) return;
+    card.classList.add("show");
+    if (kind === "count") {
+      let t = 60; cnt.textContent = "60s"; ring.style.width = "100%"; msg.textContent = "Tap to take it";
+      timer = setInterval(() => {
+        t -= 3; if (t <= 0) { t = 0; clearInterval(timer); msg.textContent = "Time's up…"; }
+        cnt.textContent = t + "s"; ring.style.width = (t / 60 * 100) + "%";
+      }, 100);
+    } else if (kind === "missed") {
+      card.classList.add("missed"); cnt.textContent = "Missed"; ring.style.width = "0%";
+      msg.textContent = "This callout has gone to someone else.";
+    } else if (kind === "taken") {
+      card.classList.add("taken"); cnt.textContent = "Taken"; ring.style.width = "100%";
+      msg.textContent = "You're on this callout.";
+    } else if (kind === "down") {
+      card.classList.add("down"); cnt.textContent = "Turned down"; ring.style.width = "0%";
+      msg.textContent = "This callout has gone to someone else.";
+    }
+  }
+
+  function act(kind) {
+    const r = RULES[mode];
+    const before = acc;
+    if (kind === "day") {
+      if (r.recover && acc < 0.5) acc = clamp(Math.min(0.5, acc + r.recover));
+      showPing(null);
+    } else {
+      acc = clamp(acc + r[kind]);
+      showPing(kind);
+    }
+    const names = { taken: "Took a ping", down: "Turned down a ping", missed: "Missed a ping", day: "A day passed" };
+    const d = Math.round((acc - before) * 100) / 100;
+    log.unshift(names[kind] + ": " + before.toFixed(2) + " → " + acc.toFixed(2) + (d === 0 ? " (no change)" : ""));
+    render();
+  }
+
+  function render() {
+    const list = rank();
+    const pos = list.findIndex(x => x.me);
+    const pings = PINGS_BY_RANK[pos];
+
+    document.getElementById("rankBody").innerHTML = list.map((x, i) =>
+      `<tr class="${x.me ? "me" : ""}"><td>${i + 1}</td><td>${x.n}</td><td>${x.s.toFixed(2)}</td></tr>`).join("");
+
+    const av = document.getElementById("accVal");
+    av.textContent = acc.toFixed(2);
+    av.className = "headline " + (acc < 0.3 ? "bad" : acc >= 0.5 ? "good" : "");
+    const bar = document.getElementById("accBar");
+    bar.style.width = (acc * 100) + "%";
+    bar.style.background = acc < 0.3 ? "var(--bad)" : acc >= 0.5 ? "var(--good)" : "var(--accent)";
+
+    document.getElementById("phPings").textContent = pings <= 1 ? "0–1" : "~" + pings;
+    document.getElementById("phPingsNote").textContent =
+      pings >= 10 ? "About the same as before 4.2" : pings >= 3 ? "Fewer than usual" : "Phone has gone quiet";
+    document.getElementById("phQuiet").textContent =
+      pings <= 1 ? "No pings in days. You're still marked available." : "";
+
+    // Nice to have: show the drop
+    const nice = document.getElementById("nice").checked;
+    const dropped = pos >= 3;
+    const n = document.getElementById("phNotice"), c = document.getElementById("console");
+    n.classList.toggle("show", nice && dropped);
+    c.classList.toggle("show", nice && dropped);
+    if (nice && dropped) {
+      n.innerHTML = "<b>Heads up:</b> missed pings this week have lowered your place in the list. You may be offered fewer callouts. Taking the next ping helps.";
+      document.getElementById("consoleText").innerHTML =
+        "<b>Vesper</b> has dropped to #" + (pos + 1) + " of " + list.length + " for nearby callouts, mostly from missed pings. Expected pings this week: " + (pings <= 1 ? "0–1" : "~" + pings) + ".";
+    }
+
+    document.getElementById("log").innerHTML = log.slice(0, 12).map(l => "<li>" + l + "</li>").join("");
+  }
+
+  applyStep();
+</script>
+</body>
+</html>
