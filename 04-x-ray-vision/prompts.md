@@ -16,9 +16,31 @@ It then saves your work to GitHub.
 
 ### 1.
 
+recap what i have done until now and what is the next steps?
+
 ### 2.
 
+please walkthrough the routing code. explain to me like im a 5th grader
+
 ### 3.
+
+yes, please line it up against module 3
+
+### 4.
+
+help me build 4 hypothesis of all the finding we have now so that i can present this to my stakeholder to explain to them the pausible causes of 4.2 release. output into a file which can help my stakeholder understand the situation easily
+
+### 5.
+
+lets start to address lab A
+
+### 6.
+
+lets address lab b bow
+
+### 7.
+
+lets start lab C
 
 ---
 
