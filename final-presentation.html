@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final presentation: Release 4.2 at Rook Dispatch</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d111a; --card: #161b26; --card2: #1d2433; --line: #2a3242;
+    --ink: #e8ecf3; --muted: #9aa3b5; --dim: #6b7487;
+    --blue: #338ced; --orange: #e76624; --red: #f2665c; --green: #3ccf7a; --amber: #f0b44c; --violet: #9887ef;
+    --series-1: #338ced; --series-2: #e76624;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: radial-gradient(1200px 600px at 80% -10%, #1a2340 0%, var(--bg) 60%) fixed; }
+  .slide { display: none; min-height: 100vh; padding: 32px 52px 96px; max-width: 1400px; margin: 0 auto; }
+  .slide.on { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+  h1 { font-size: 40px; line-height: 1.12; margin: 0 0 10px; }
+  h2 { font-size: 30px; line-height: 1.18; margin: 0 0 20px; }
+  h3 { font-size: 15px; margin: 0 0 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 900px; margin: 0 0 22px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 1050px) { .grid2, .grid3 { grid-template-columns: 1fr; } .slide { padding: 22px 18px 96px; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .ico { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ico.lg { width: 34px; height: 34px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .muted { color: var(--muted); } .dim { color: var(--dim); }
+  .small { font-size: 13px; }
+  code { background: var(--card2); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+
+  .lab { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 800; flex: none; vertical-align: middle; font-style: normal; }
+  .lab.f { background: rgba(51,140,237,.18); color: var(--blue); }
+  .lab.o { background: rgba(240,180,76,.18); color: var(--amber); }
+  .lab.u { background: rgba(154,163,181,.18); color: var(--muted); }
+  .key { display: flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .key span { display: inline-flex; gap: 6px; align-items: center; }
+
+  [data-tip] { position: relative; cursor: help; }
+  [data-tip]:hover::after { content: attr(data-tip); position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: #0a0d14; border: 1px solid var(--line); color: var(--ink); font-size: 13px; font-weight: 400; font-style: normal; line-height: 1.35; padding: 7px 10px; border-radius: 8px; width: max-content; max-width: 280px; white-space: normal; text-transform: none; letter-spacing: 0; text-align: left; box-shadow: 0 8px 22px rgba(0,0,0,.5); pointer-events: none; }
+
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .tile .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .tile .num { font-size: 32px; font-weight: 800; line-height: 1; }
+  .tile .cap { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .bg-blue { background: rgba(51,140,237,.15); color: var(--blue); }
+  .bg-orange { background: rgba(231,102,36,.15); color: var(--orange); }
+  .bg-red { background: rgba(242,102,92,.15); color: var(--red); }
+  .bg-green { background: rgba(60,207,122,.15); color: var(--green); }
+  .bg-amber { background: rgba(240,180,76,.15); color: var(--amber); }
+  .bg-violet { background: rgba(152,135,239,.15); color: var(--violet); }
+  .bg-grey { background: rgba(154,163,181,.12); color: var(--muted); }
+  .ibox { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+
+  .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; border: 2px solid var(--line); }
+  .av.sm { width: 34px; height: 34px; font-size: 12px; }
+
+  .stepper { display: flex; align-items: flex-start; margin-top: 26px; }
+  .stepper .st { flex: 1; text-align: center; cursor: pointer; position: relative; }
+  .stepper .st .dot { width: 54px; height: 54px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--blue); color: var(--blue); transition: transform .15s, background .15s; position: relative; z-index: 1; }
+  .stepper .st:hover .dot { transform: scale(1.08); background: rgba(51,140,237,.18); }
+  .stepper .st:not(:last-child)::before { content: ""; position: absolute; top: 27px; left: calc(50% + 30px); right: calc(-50% + 30px); height: 2px; background: linear-gradient(90deg, var(--blue), var(--line)); }
+  .stepper .st b { display: block; font-size: 14px; }
+  .stepper .st span { font-size: 12px; color: var(--muted); }
+
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .flow .node { text-align: center; flex: 1; }
+  .flow .node .av { margin: 0 auto 6px; width: 56px; height: 56px; font-size: 16px; }
+  .flow .node b { display: block; font-size: 14px; }
+  .flow .node span { font-size: 12px; color: var(--muted); }
+  .flow .arr { color: var(--dim); font-size: 22px; }
+  .sats { display: flex; justify-content: center; gap: 18px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .sats > div { text-align: center; font-size: 12px; color: var(--muted); width: 80px; }
+  .sats .av { margin: 0 auto 4px; }
+  .bubble { background: var(--card2); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 10px 12px; font-size: 14px; font-style: italic; }
+
+  .matrix { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+  .matrix td { padding: 10px 12px; background: var(--card2); font-size: 14px; }
+  .matrix td:first-child { border-radius: 10px 0 0 10px; }
+  .matrix td:last-child { border-radius: 0 10px 10px 0; text-align: center; }
+  .matrix th { font-size: 12px; color: var(--muted); text-align: left; padding: 0 12px; font-weight: 600; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 20px; font-size: 13px; background: rgba(255,255,255,.05); }
+
+  .quotes { display: grid; gap: 10px; }
+  .q { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .q .say { flex: 1; background: var(--card2); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 10px 12px; transition: border-color .15s; }
+  .q:hover .say { border-color: var(--blue); }
+  .q .say .full { display: none; font-style: italic; margin-top: 4px; }
+  .q.open .say .full { display: block; }
+  .q .say .hint { font-size: 13px; color: var(--muted); font-style: italic; }
+  .q.open .say .hint { display: none; }
+
+  .bars { display: flex; align-items: flex-end; gap: 22px; height: 150px; padding: 0 8px; border-bottom: 1px solid var(--line); }
+  .bars .b { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .bars .b i { display: block; width: 100%; max-width: 70px; border-radius: 6px 6px 0 0; height: 0; transition: height .9s cubic-bezier(.2,.8,.2,1); }
+  .bars .b em { font-style: normal; font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+  .barlbl { display: flex; gap: 22px; padding: 6px 8px 0; }
+  .barlbl span { flex: 1; text-align: center; font-size: 12px; color: var(--muted); }
+
+  .groups { display: grid; grid-template-columns: 1fr 0.7fr 2fr; gap: 12px; }
+  .grp { background: var(--card2); border-radius: 12px; padding: 12px; }
+  .grp .dots16 { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .grp .dots16 span { width: 24px; height: 24px; border-radius: 50%; display: inline-block; transition: transform .15s; }
+  .grp .dots16 span:hover { transform: scale(1.2); }
+  .grp b { font-size: 14px; }
+  .grp .stat { font-size: 13px; color: var(--muted); }
+
+  .viz { position: relative; }
+  .viz svg { width: 100%; height: auto; display: block; }
+  .viz .grid line { stroke: #252c3a; stroke-width: 1; }
+  .viz .axis text { fill: var(--muted); font-size: 12px; }
+  .viz .lbl { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .viz .tip { position: absolute; pointer-events: none; background: #0a0d14; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.5); display: none; white-space: nowrap; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  details { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  details table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  details td, details th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+
+  .spiral svg { width: 100%; height: auto; display: block; }
+  .spiral text { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .spiral .sub { fill: var(--muted); font-size: 11px; font-weight: 400; }
+  .wbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 4px 0 10px; }
+  .wbar div { display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #0d111a; border-right: 2px solid var(--card); }
+  .wbar div:last-child { border-right: 0; }
+  .strength { display: grid; grid-template-columns: 30px 1fr 190px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 14px; }
+  .strength .track { height: 10px; background: var(--card2); border-radius: 6px; overflow: hidden; }
+  .strength .track i { display: block; height: 100%; border-radius: 6px; width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+  .delta { display: flex; gap: 12px; }
+  .delta > div { flex: 1; border-radius: 12px; padding: 10px; text-align: center; }
+  .delta b { font-size: 24px; display: block; }
+
+  .must { text-align: center; padding: 22px 16px; }
+  .must .ic { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 12px; display: grid; place-items: center; }
+  .must .n { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .must b { display: block; font-size: 18px; margin: 4px 0; }
+  .must p { margin: 0; font-size: 14px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 22px; background: var(--card2); border: 1px solid var(--line); font-size: 14px; }
+  .chip.out { color: var(--muted); }
+  .chip.out s { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+  .proto-wrap { display: grid; grid-template-columns: 1fr 290px; gap: 16px; align-items: start; }
+  @media (max-width: 1200px) { .proto-wrap { grid-template-columns: 1fr; } }
+  iframe { width: 100%; height: 72vh; min-height: 560px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 12px; }
+  .pairs .p { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+  .ticks { list-style: none; padding: 0; margin: 6px 0 12px; display: grid; gap: 7px; }
+  .ticks li { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .ticks li .ico { color: var(--green); width: 18px; height: 18px; }
+  a { color: var(--blue); }
+
+  .pipe { display: flex; align-items: center; gap: 4px; margin: 10px 0 14px; }
+  .pipe .nd { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(51,140,237,.15); color: var(--blue); flex: none; }
+  .pipe .nd .ico { width: 18px; height: 18px; }
+  .pipe .ln { flex: 1; height: 2px; background: var(--line); position: relative; }
+  .pipe .ln::after { content: ""; position: absolute; left: 50%; top: -4px; width: 2px; height: 10px; background: var(--amber); }
+  .checks8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+  .checks8 div { background: var(--card2); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11px; color: var(--muted); }
+  .checks8 .ico { display: block; margin: 0 auto 4px; color: var(--violet); width: 20px; height: 20px; }
+  .briefs4 { display: grid; gap: 6px; margin-top: 10px; }
+  .briefs4 div { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card2); border-radius: 10px; padding: 7px 10px; font-size: 13px; }
+  .briefs4 div.first { outline: 2px solid var(--red); }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+  .cal { width: 54px; border-radius: 10px; overflow: hidden; text-align: center; border: 1px solid var(--line); flex: none; }
+  .cal div:first-child { background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 0; }
+  .cal div:last-child { background: var(--card2); font-size: 15px; font-weight: 800; padding: 4px 0; color: var(--ink); }
+  .lesson { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-size: 15px; }
+  .owner { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+  .owner .q2 { flex: 1; }
+
+  nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 12px; background: rgba(13,17,26,.92); backdrop-filter: blur(6px); border-top: 1px solid var(--line); z-index: 30; }
+  nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 16px; border-radius: 9px; font: inherit; font-size: 15px; cursor: pointer; }
+  nav button:disabled { opacity: .35; cursor: default; }
+  #count { font-size: 14px; color: var(--muted); min-width: 60px; text-align: center; }
+  .navdots { display: flex; gap: 6px; }
+  .navdots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); cursor: pointer; }
+  .navdots span.on { background: var(--blue); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-neq" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M16 4L8 20"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+</svg>
+
+<!-- 1. Title + Module 1 -->
+<section class="slide" data-title="Title">
+  <div class="kicker">Claude Code for PMs · Final presentation · Dec 2026</div>
+  <h1>Release 4.2: how four responders disappeared,<br>and how we bring them back</h1>
+  <p class="lead">New PM for Rook Dispatch, no handover overlap. First-month goal: resolve the Release 4.2 issue.</p>
+  <div class="key" style="margin-bottom:18px"><span><i class="lab f">✓</i>Fact</span><span><i class="lab o">“</i>Opinion</span><span><i class="lab u">?</i>Unknown</span><span class="dim">· hover a card, person or chip for detail</span></div>
+
+  <div class="grid2">
+    <div>
+      <h3>Module 1 · The context</h3>
+      <div class="grid3" style="gap:12px">
+        <div class="tile" data-tip="Rook Dispatch decides who gets pinged (offered a callout on their phone) and whether they take it."><div class="ic bg-blue"><svg class="ico lg"><use href="#i-phone"/></svg></div><div><div class="num" style="font-size:22px">Ping</div><div class="cap">who gets offered a callout <i class="lab f">✓</i></div></div></div>
+        <div class="tile" data-tip="4.2 (12 Aug) shipped two routing changes at once: proximity weighted up, and the ping wait cut from 90s to 60s."><div class="ic bg-orange"><svg class="ico lg"><use href="#i-timer"/></svg></div><div><div class="num" style="font-size:22px">90s→60s</div><div class="cap">4.2 · 12 Aug, plus proximity up <i class="lab f">✓</i></div></div></div>
+        <div class="tile" data-tip="Afterwards, callout tickets ran about 3x normal. Marcus asked whether this was meant to happen, and nobody answered."><div class="ic bg-red"><svg class="ico lg"><use href="#i-ticket"/></svg></div><div><div class="num" style="font-size:22px">~3x</div><div class="cap">tickets; Marcus's question unanswered <i class="lab f">✓</i></div></div></div>
+      </div>
+      <div class="row" style="margin-top:14px;align-items:flex-start">
+        <div class="av sm bg-grey">PR</div>
+        <div class="bubble" style="flex:1">"Mostly an August seasonal dip… don't revert." <span class="dim" style="font-style:normal">Priya, former PM</span> <i class="lab o">“</i></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>How a decision gets made</h3>
+      <div class="flow">
+        <div class="node"><div class="av bg-blue">ME</div><b>New PM</b><span>builds the case</span></div>
+        <div class="arr">→</div>
+        <div class="node" data-tip="Helen Achebe, Director of Product: signs off"><div class="av bg-amber">HA</div><b>Helen</b><span>signs off</span></div>
+        <div class="arr">→</div>
+        <div class="node" data-tip="Marcus Oyelaran, Engineering Manager: his team builds the fix"><div class="av bg-green">MO</div><b>Marcus's team</b><span>delivers</span></div>
+      </div>
+      <div class="sats">
+        <div data-tip="Wen Li, Staff Engineer: built the routing, confirms the cause"><div class="av sm bg-violet">WL</div>Wen Li<br><span class="dim">routing</span></div>
+        <div data-tip="Nadia Hoffmann, Support Lead: owns the tickets"><div class="av sm bg-red">NH</div>Nadia<br><span class="dim">tickets</span></div>
+        <div data-tip="Ravi Menon, Data Analyst: owns the official numbers"><div class="av sm bg-blue">RM</div>Ravi<br><span class="dim">numbers</span></div>
+        <div data-tip="Sofia Marino, Product Designer: ran the customer interviews"><div class="av sm bg-orange">SM</div>Sofia<br><span class="dim">interviews</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stepper">
+    <div class="st" onclick="show(0)"><div class="dot"><svg class="ico"><use href="#i-search"/></svg></div><b>1 · Context</b><span>Rook, people, urgency</span></div>
+    <div class="st" onclick="show(1)"><div class="dot"><svg class="ico"><use href="#i-mic"/></svg></div><b>2 · Customer voice</b><span>interviews vs tickets</span></div>
+    <div class="st" onclick="show(2)"><div class="dot"><svg class="ico"><use href="#i-db"/></svg></div><b>3 · Data</b><span>the number to defend</span></div>
+    <div class="st" onclick="show(3)"><div class="dot"><svg class="ico"><use href="#i-code"/></svg></div><b>4 · Root cause</b><span>the miss spiral</span></div>
+    <div class="st" onclick="show(4)"><div class="dot"><svg class="ico"><use href="#i-doc"/></svg></div><b>5 · Brief + prototype</b><span>a way back</span></div>
+    <div class="st" onclick="show(6)"><div class="dot"><svg class="ico"><use href="#i-bot"/></svg></div><b>6 · Sidekicks</b><span>skills + schedule</span></div>
+  </div>
+</section>
+
+<!-- 2. Module 2 -->
+<section class="slide" data-title="Customer voice">
+  <div class="kicker">Module 2 · Super hearing</div>
+  <h2>Customers agree: pings move on too fast, and some responders have gone silent</h2>
+  <div class="grid3">
+    <div class="tile"><div class="ic bg-red"><svg class="ico lg"><use href="#i-ticket"/></svg></div><div><div class="num">3.6x</div><div class="cap">tickets per week after 4.2 (~7.6 → ~27.7) <i class="lab f">✓</i></div></div></div>
+    <div class="tile"><div class="ic bg-orange"><svg class="ico lg"><use href="#i-timer"/></svg></div><div><div class="num">13+</div><div class="cap">responders hit by "gone before I could answer" <i class="lab f">✓</i></div></div></div>
+    <div class="tile"><div class="ic bg-grey"><svg class="ico lg"><use href="#i-chat"/></svg></div><div><div class="num" style="color:var(--red)">83 / 107</div><div class="cap">post-4.2 tickets still open, no reply on file <i class="lab f">✓</i></div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <table class="matrix">
+        <thead><tr><th></th><th><span class="row" style="gap:6px"><svg class="ico" style="width:16px;height:16px"><use href="#i-mic"/></svg>4 interviews</span><span class="dim small">Sofia, 2–5 Sep</span></th><th><span class="row" style="gap:6px"><svg class="ico" style="width:16px;height:16px"><use href="#i-ticket"/></svg>155 tickets</span><span class="dim small">29 Jun–7 Sep</span></th><th>Agree</th></tr></thead>
+        <tr><td><span class="row"><svg class="ico" style="color:var(--orange)"><use href="#i-timer"/></svg>Moves on too fast</span></td><td><span class="pill" data-tip="Aunt Dot, Mr. Ambrose, Halloran">3 handlers</span></td><td><span class="pill">15 tickets · 11 responders</span></td><td><svg class="ico" style="color:var(--green)"><use href="#i-check"/></svg></td></tr>
+        <tr><td><span class="row"><svg class="ico" style="color:var(--blue)"><use href="#i-phone"/></svg>Phone gone quiet</span></td><td><span class="pill" data-tip="Aunt Dot, Kip">2 handlers</span></td><td><span class="pill">30 tickets · 4 responders</span></td><td><svg class="ico" style="color:var(--green)"><use href="#i-check"/></svg></td></tr>
+        <tr><td><span class="row"><svg class="ico" style="color:var(--amber)"><use href="#i-up"/></svg>Overload</span></td><td><span class="pill" data-tip="Kip, about The Gale">Kip</span></td><td><span class="pill dim">none</span></td><td><span class="small dim">interviews only</span></td></tr>
+      </table>
+      <p class="small muted" style="margin:6px 0 0"><i class="lab f">✓</i> Mostly independent sources: only Mr. Ambrose is in both. Neither theme appears before 12 Aug.</p>
+    </div>
+    <div class="card">
+      <h3>In their words <span class="dim" style="text-transform:none;letter-spacing:0">· click to read</span></h3>
+      <div class="quotes">
+        <div class="q" onclick="this.classList.toggle('open')"><div class="av sm bg-orange">AD</div><div class="say"><b>Aunt Dot</b> <span class="dim small">handler for Vesper · interview, 3 Sep</span><div class="hint">“…not a fair race” ▸</div><div class="full">"by the time he's actually got a thumb on the screen, it's gone… It didn't used to feel like a fair race."</div></div></div>
+        <div class="q" onclick="this.classList.toggle('open')"><div class="av sm bg-blue">FL</div><div class="say"><b>Farlight</b> <span class="dim small">via handler Linda Pruitt · ticket, 1 Sep</span><div class="hint">“…still even in the system” ▸</div><div class="full">"nothing again this week. starting to wonder if im still even in the system."</div></div></div>
+        <div class="q" onclick="this.classList.toggle('open')"><div class="av sm bg-violet">KP</div><div class="say"><b>Kip</b> <span class="dim small">handler for Meteor Mite (silent) and The Gale (overloaded)</span><div class="hint">“…two different products” ▸</div><div class="full">"I'm looking at two cards on the same screen that might as well be two different products."</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Module 3 -->
+<section class="slide" data-title="Data">
+  <div class="kicker">Module 3 · Rewind</div>
+  <h2>The data backs the customers: missed pings rose for everyone, and four responders dropped to almost nothing</h2>
+  <div class="grid2">
+    <div>
+      <div class="grid2" style="gap:14px">
+        <div class="card">
+          <h3>Missed pings <i class="lab f">✓</i></h3>
+          <div class="bars"><div class="b"><em>2.3%</em><i data-h="13" style="background:var(--dim)"></i></div><div class="b"><em style="color:var(--red)">18.0%</em><i data-h="100" style="background:var(--red)"></i></div></div>
+          <div class="barlbl"><span>before 12 Aug</span><span>after</span></div>
+          <p class="small muted" style="margin:8px 0 0"><b style="color:var(--ink)">The number to defend</b> · all 16 responders</p>
+        </div>
+        <div class="card">
+          <h3>Total pings / week <i class="lab f">✓</i></h3>
+          <div class="bars"><div class="b"><em>~170</em><i data-h="92" style="background:var(--blue)"></i></div><div class="b"><em>~170</em><i data-h="92" style="background:var(--blue)"></i></div></div>
+          <div class="barlbl"><span>before</span><span>after</span></div>
+          <p class="small muted" style="margin:8px 0 0">Flat. Pings were moved around, not lost</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Three patterns after 4.2 <span class="dim" style="text-transform:none;letter-spacing:0">· hover a dot</span></h3>
+        <div class="groups">
+          <div class="grp"><b style="color:var(--red)">Lost (4)</b><div class="dots16" id="gLost"></div><div class="stat">~12 → 0–1 pings/wk</div></div>
+          <div class="grp"><b style="color:var(--amber)">Dipped (2)</b><div class="dots16" id="gDip"></div><div class="stat">−27–30%</div></div>
+          <div class="grp"><b style="color:var(--green)">Gained (10)</b><div class="dots16" id="gGain"></div><div class="stat">The Gale +62%, Sgt. Falkirk +60%</div></div>
+        </div>
+        <div class="row small muted" style="margin-top:10px;gap:14px;flex-wrap:wrap"><span><i class="lab f">✓</i> 15 / 15 handler day counts match the ping log</span><span><i class="lab u">?</i> Ravi's official numbers · anything after 6 Sep</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Vesper vs The Gale · pings per week</h3>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Vesper</span><span><i style="background:var(--series-2)"></i>The Gale</span><span><i style="background:var(--muted);height:10px;width:2px"></i>4.2 ships (12 Aug)</span></div>
+      <div class="viz" id="viz"><div class="tip" id="tip"></div></div>
+      <div class="row small muted" style="margin-top:8px;gap:16px;flex-wrap:wrap">
+        <span><i class="lab f">✓</i> Before 4.2: Vesper took <b style="color:var(--series-1)">81%</b> of pings, The Gale <b style="color:var(--series-2)">78%</b></span>
+        <span class="dim">rook-database <code>pings</code>, weeks starting Mon, 29 Jun–6 Sep 2026</span>
+      </div>
+      <details><summary>Show as a table</summary><table id="vizTable"></table></details>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Module 4 -->
+<section class="slide" data-title="Root cause">
+  <div class="kicker">Module 4 · X-ray vision</div>
+  <h2>Why: a "miss spiral" in the routing code</h2>
+  <div class="grid2">
+    <div class="card spiral">
+      <h3>The spiral <i class="lab f">✓</i> <span class="dim" style="text-transform:none;letter-spacing:0">code + our rebuild of the ping log</span></h3>
+      <svg viewBox="0 0 560 330" role="img" aria-label="Loop: the 60 second ping wait causes more misses; each miss costs minus 0.12, the same as a no; the responder drops down the list and gets fewer pings; the score never recovers, so there is no way back and the loop repeats.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7487"/></marker></defs>
+        <circle cx="280" cy="165" r="112" fill="none" stroke="#2a3242" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M 340 70 A 112 112 0 0 1 382 128" fill="none" stroke="#6b7487" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 382 202 A 112 112 0 0 1 340 260" fill="none" stroke="#6b7487" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 220 260 A 112 112 0 0 1 178 202" fill="none" stroke="#6b7487" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 178 128 A 112 112 0 0 1 220 70" fill="none" stroke="#6b7487" stroke-width="2" marker-end="url(#ah)"/>
+        <g transform="translate(280,50)"><rect x="-82" y="-24" width="164" height="48" rx="12" fill="rgba(231,102,36,.16)" stroke="#e76624"/><text text-anchor="middle" y="-3">60s ping wait</text><text class="sub" text-anchor="middle" y="13">more misses</text></g>
+        <g transform="translate(455,165)"><rect x="-90" y="-24" width="180" height="48" rx="12" fill="rgba(242,102,92,.16)" stroke="#f2665c"/><text text-anchor="middle" y="-3">miss = −0.12</text><text class="sub" text-anchor="middle" y="13">same as a "no"</text></g>
+        <g transform="translate(280,282)"><rect x="-82" y="-24" width="164" height="48" rx="12" fill="rgba(240,180,76,.14)" stroke="#f0b44c"/><text text-anchor="middle" y="-3">lower place</text><text class="sub" text-anchor="middle" y="13">fewer pings</text></g>
+        <g transform="translate(105,165)"><rect x="-90" y="-24" width="180" height="48" rx="12" fill="rgba(154,163,181,.12)" stroke="#6b7487"/><text text-anchor="middle" y="-3">no way back</text><text class="sub" text-anchor="middle" y="13">score never recovers</text></g>
+        <text text-anchor="middle" x="280" y="162" style="font-size:30px;font-weight:800;fill:#f2665c">0.00</text>
+        <text text-anchor="middle" x="280" y="182" class="sub">Lost four: 0.84–1.00 → 0.00</text>
+      </svg>
+      <div class="delta">
+        <div class="bg-green"><b>+0.08</b><span class="small">taken</span></div>
+        <div class="bg-red"><b>−0.12</b><span class="small">turned down <u>or</u> missed</span></div>
+        <div class="bg-grey" data-tip="A 2019 note in history.py asked whether the score should recover over time, and left it as is."><b>0</b><span class="small">recovery over time</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Routing priority weights <i class="lab f">✓</i></h3>
+      <div class="small muted">Before 4.2</div>
+      <div class="wbar"><div style="width:45%;background:var(--blue)">proximity 0.45</div><div style="width:40%;background:var(--orange)">acceptance 0.40</div><div style="width:15%;background:var(--violet)">0.15</div></div>
+      <div class="small muted">4.2</div>
+      <div class="wbar"><div style="width:60%;background:var(--blue)">proximity 0.60</div><div style="width:25%;background:var(--orange)">0.25</div><div style="width:15%;background:var(--violet)">0.15</div></div>
+      <div class="legend" style="margin-bottom:16px"><span><i style="background:var(--blue)"></i>proximity</span><span><i style="background:var(--orange)"></i>recent acceptance</span><span><i style="background:var(--violet)"></i>capability</span></div>
+
+      <h3>Hypotheses</h3>
+      <div class="strength"><b>H1</b><div class="track"><i data-w="92" style="background:var(--red)"></i></div><span class="small">60s wait too short · <b>strong</b></span></div>
+      <div class="strength"><b>H2</b><div class="track"><i data-w="88" style="background:var(--red)"></i></div><span class="small">miss spiral · <b>strong</b> (Lost four)</span></div>
+      <div class="strength"><b>H3</b><div class="track"><i data-w="55" style="background:var(--amber)"></i></div><span class="small">proximity up · medium</span></div>
+      <div class="strength" data-tip="Priya's view. Weak, because total pings were flat."><b>H4</b><div class="track"><i data-w="18" style="background:var(--dim)"></i></div><span class="small">seasonal dip · weak</span></div>
+
+      <div class="row" style="align-items:flex-start;margin-top:14px">
+        <div class="av sm bg-green">MO</div>
+        <div class="bubble" style="flex:1;font-style:normal"><b>Marcus asked:</b> was this meant to happen?<br><span style="color:var(--amber)">Most likely it "fell out that way", not a decision</span> <i class="lab o">“</i> <span class="dim">· Wen Li to confirm</span> <i class="lab u">?</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Module 5 brief -->
+<section class="slide" data-title="Brief">
+  <div class="kicker">Module 5 · Super speed · the brief</div>
+  <h2>Proposal to Helen: get the four stuck responders pinged again</h2>
+  <div class="row small muted" style="margin:-8px 0 14px"><div class="av sm bg-amber">HA</div>Decision asked: approve must-haves #1–3 for the next release</div>
+  <div class="grid3">
+    <div class="card must"><div class="ic bg-red"><svg class="ico lg"><use href="#i-neq"/></svg></div><div class="n">#1</div><b>A miss is not a "no"</b><p>A missed ping costs much less than a turned-down one, or nothing</p></div>
+    <div class="card must"><div class="ic bg-green"><svg class="ico lg"><use href="#i-up"/></svg></div><div class="n">#2</div><b>Scores recover</b><p>Drift back toward 0.50 while available</p></div>
+    <div class="card must"><div class="ic bg-blue"><svg class="ico lg"><use href="#i-reset"/></svg></div><div class="n">#3</div><b>One-off reset</b><p>At launch, for the Lost four</p></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="row"><svg class="ico" style="color:var(--green)"><use href="#i-target"/></svg>Success · within 2 weeks</span></h3>
+      <div class="lesson"><span class="pill" style="color:var(--green)">~12 / wk</span><span class="small">Lost four back near their own pre-4.2 level (Vesper ~14)</span></div>
+      <div class="lesson"><span class="pill" style="color:var(--green)">none at 0</span><span class="small">no available responder at a score of 0</span></div>
+      <div class="lesson" style="margin:0"><span class="pill" style="color:var(--green)">0 new</span><span class="small">"phone gone quiet" tickets</span></div>
+    </div>
+    <div class="card">
+      <h3><span class="row"><svg class="ico" style="color:var(--red)"><use href="#i-x"/></svg>Left out on purpose</span></h3>
+      <div class="chips">
+        <span class="chip out" data-tip="Needs Ravi's time-to-accept data"><s>60s ping wait</s></span>
+        <span class="chip out"><s>Proximity · overload (The Gale)</s></span>
+        <span class="chip out" data-tip="Cause not yet known"><s>The Dipped two</s></span>
+        <span class="chip out" data-tip="Tell responders and handlers when their place drops: a later nice-to-have"><s>"Show the drop"</s> · later</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="row"><svg class="ico" style="color:var(--muted)"><use href="#i-q"/></svg>Open before build</span></h3>
+      <div class="owner"><div class="av sm bg-violet">WL</div><div class="av sm bg-green" style="margin-left:-14px">MO</div><div class="q2">Real miss penalty and recovery speed</div><i class="lab u">?</i></div>
+      <div class="owner" style="margin:0" data-tip="The Glossary documents that a miss lowers the score, but not that it should cost as much as a turned-down ping."><div class="av sm bg-violet">WL</div><div class="q2">Was "miss = no" intended?</div><i class="lab u">?</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Prototype -->
+<section class="slide" data-title="Prototype">
+  <div class="kicker">Module 5 · Super speed · the prototype</div>
+  <h2>Try it: Vesper's phone today vs with the fix</h2>
+  <div class="proto-wrap">
+    <iframe id="protoFrame" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<title>Prototype: Getting the four stuck responders pinged again</title>
+<style>
+  :root {
+    --ink: #1d2330; --muted: #5b6475; --line: #d9dde5; --bg: #f5f6f8; --card: #fff;
+    --bad: #b3261e; --bad-bg: #fbeae9; --good: #1e6b3a; --good-bg: #e7f4ec;
+    --accent: #2b4c9b; --accent-bg: #e8eefb; --warn: #8a5a00; --warn-bg: #fdf3dc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 20px 28px 8px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 28px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: none; padding: 9px 16px; font: inherit; cursor: pointer; color: var(--muted); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  label.toggle { display: inline-flex; gap: 8px; align-items: center; background: var(--card); border: 1px dashed var(--warn); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 6px; }
+  .tag.later { background: var(--warn-bg); color: var(--warn); }
+  .tag.real { background: var(--accent-bg); color: var(--accent); }
+  .tag.illus { background: var(--warn-bg); color: var(--warn); }
+  main { display: grid; grid-template-columns: 330px 1fr; gap: 24px; padding: 8px 28px 24px; align-items: start; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+
+  /* Phone */
+  .phone { width: 300px; margin: 0 auto; background: #11151d; border-radius: 38px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .screen { background: #fafbfc; border-radius: 26px; min-height: 560px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+  .notch { width: 90px; height: 6px; background: #11151d; border-radius: 4px; margin: -8px auto 4px; }
+  .who { display: flex; justify-content: space-between; align-items: center; }
+  .who b { font-size: 18px; }
+  .pill { font-size: 15px; padding: 4px 11px; border-radius: 20px; background: var(--good-bg); color: var(--good); font-weight: 600; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .stat .big { font-size: 30px; font-weight: 700; }
+  .stat small { color: var(--muted); font-size: 14px; }
+  .ping { border-radius: 14px; padding: 14px; background: var(--accent); color: #fff; display: none; }
+  .ping.show { display: block; }
+  .ping.missed { background: #6b7280; }
+  .ping.taken { background: var(--good); }
+  .ping.down { background: #7a4b00; }
+  .count { font-size: 34px; font-weight: 700; }
+  .ring { height: 6px; background: rgba(255,255,255,.3); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .ring i { display: block; height: 100%; background: #fff; width: 100%; }
+  .notice { display: none; border-radius: 14px; padding: 12px; background: var(--warn-bg); color: var(--warn); border: 1px dashed var(--warn); font-size: 14px; }
+  .notice.show { display: block; }
+  .notice.info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+  .quiet { color: var(--muted); text-align: center; font-size: 14px; margin-top: auto; }
+
+  /* Right side */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
+  .panel h2 { font-size: 16px; margin: 0 0 10px; }
+  .story { display: flex; gap: 14px; align-items: flex-start; }
+  .story .step { font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+  .story p { margin: 0; }
+  .nav { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  button.btn { border: 1px solid var(--line); background: var(--card); padding: 8px 14px; border-radius: 9px; font: inherit; cursor: pointer; }
+  button.btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.btn:disabled { opacity: .4; cursor: default; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  tr.me td { background: var(--accent-bg); font-weight: 700; }
+  .meter { height: 10px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+  .log { font-size: 13px; color: var(--muted); max-height: 150px; overflow: auto; margin: 8px 0 0; padding-left: 18px; }
+  .rules { font-size: 13px; color: var(--muted); }
+  .rules b { color: var(--ink); }
+  .console { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 16px; }
+  .console .status { font-size: 16px; }
+  .console .cnote { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 9px; font-size: 15px; }
+  .console .cnote.show { display: block; }
+  .console .cnote.info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+  .console .cnote.drop { background: var(--warn-bg); color: var(--warn); border: 1px dashed var(--warn); }
+  .top { padding: 0 28px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .top { grid-template-columns: 1fr; } }
+  .top .panel { margin-bottom: 0; }
+  .limits { border-left: 5px solid var(--warn); }
+  .limits p { margin: 0 0 8px; }
+  .covers table td { vertical-align: top; font-size: 14px; }
+  .out { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .out { grid-template-columns: 1fr; } }
+  .out ul { margin: 0; padding-left: 18px; }
+  .mode-today .fixonly { display: none; }
+  .mode-fix .todayonly { display: none; }
+  .headline { font-weight: 700; }
+  .headline.bad { color: var(--bad); }
+  .headline.good { color: var(--good); }
+  footer { padding: 0 28px 28px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body class=&quot;mode-today&quot;>
+
+<header>
+  <h1>Getting the four stuck responders pinged again: Vesper's story</h1>
+  <p class=&quot;sub&quot;>For Helen Achebe · goes with <code>05-super-speed/brief.md</code> · Rook Dispatch, Dec 2026. A <b>ping</b> is one callout offered to one responder's phone. <b>Routing priority</b> is the score that decides who gets pinged first.</p>
+</header>
+
+<div class=&quot;bar&quot;>
+  <div class=&quot;seg&quot; role=&quot;tablist&quot;>
+    <button id=&quot;mTodayBtn&quot; class=&quot;on&quot; onclick=&quot;setMode('today')&quot;>Today (4.2)</button>
+    <button id=&quot;mFixBtn&quot; onclick=&quot;setMode('fix')&quot;>With the fix (must-haves #1–3)</button>
+  </div>
+  <label class=&quot;toggle&quot;><input type=&quot;checkbox&quot; id=&quot;nice&quot; onchange=&quot;render()&quot;> Show the drop <span class=&quot;tag later&quot;>Nice to have · later, not in this release</span></label>
+</div>
+
+<section class=&quot;top&quot;>
+  <div class=&quot;panel limits&quot;>
+    <h2>Read this first: what this fix does not do</h2>
+    <p><b>The 60s ping wait stays.</b> Vesper will still miss some pings when the phone is out of reach. This fix stops a miss from costing a responder their place in the list. It does not fix the race to the phone.<br>
+    <span class=&quot;rules&quot;><b>Open question:</b> should the ping wait change? Owner: Ravi Menon (time-to-accept data). Date: TBD.</span></p>
+    <p style=&quot;margin:0&quot;><b>Cause: most likely</b> the old rule that counts a miss the same as a &quot;no&quot;, combined with the shorter 60s wait. <b>Not confirmed. Wen Li to confirm.</b></p>
+  </div>
+  <div class=&quot;panel covers&quot;>
+    <h2>Who this covers</h2>
+    <table>
+      <tr><td><b>Lost four</b><br><span class=&quot;rules&quot;>~12 → 0–1 pings/week</span></td><td>Vesper, Farlight, The Undertow, Meteor Mite. <b>Covered:</b> one-off reset at launch, plus the scoring fix.</td></tr>
+      <tr><td><b>Dipped two</b><br><span class=&quot;rules&quot;>−27–30%</span></td><td>Corporal Ashgrove, Halfmoon. <b>Not fixed by this.</b> Cause unknown. Next step: Wen Li explains their ranking. Owner: TBD.</td></tr>
+      <tr><td><b>Gained</b><br><span class=&quot;rules&quot;>the other 10</span></td><td>The Gale (+62%) and others. Total pings are flat, so they <b>will likely get somewhat fewer pings</b> as the four come back. This fix does <b>not</b> solve overload.</td></tr>
+    </table>
+  </div>
+</section>
+
+<main>
+  <!-- Phone -->
+  <div>
+    <div class=&quot;phone&quot;>
+      <div class=&quot;screen&quot;>
+        <div class=&quot;notch&quot;></div>
+        <div class=&quot;who&quot;><b>Vesper</b><span class=&quot;pill&quot;>Available</span></div>
+        <div class=&quot;stat&quot;>
+          <small>Pings this week <span class=&quot;tag illus&quot;>illustrative</span></small>
+          <div class=&quot;big&quot; id=&quot;phPings&quot;>12</div>
+          <small id=&quot;phPingsNote&quot;>About the same as before 4.2</small>
+        </div>
+        <div class=&quot;ping&quot; id=&quot;pingCard&quot;>
+          <div style=&quot;font-size:13px;opacity:.85&quot;>New callout · structural-entry</div>
+          <div class=&quot;count&quot; id=&quot;pingCount&quot;>60s</div>
+          <div class=&quot;ring&quot;><i id=&quot;pingRing&quot;></i></div>
+          <div id=&quot;pingMsg&quot; style=&quot;margin-top:8px;font-size:14px&quot;>Tap to take it</div>
+        </div>
+        <div class=&quot;notice&quot; id=&quot;phNotice&quot;></div>
+        <div class=&quot;quiet&quot; id=&quot;phQuiet&quot;></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side -->
+  <div>
+    <div class=&quot;panel&quot;>
+      <h2>Vesper's story <span class=&quot;todayonly tag real&quot;>today's real rules</span><span class=&quot;fixonly tag illus&quot;>illustrative fix values</span></h2>
+      <div class=&quot;story&quot;>
+        <div class=&quot;step&quot; id=&quot;stepNo&quot;>Step 1 of 6</div>
+        <p id=&quot;storyText&quot;></p>
+      </div>
+      <div class=&quot;nav&quot;>
+        <button class=&quot;btn&quot; id=&quot;backBtn&quot; onclick=&quot;go(-1)&quot;>← Back</button>
+        <button class=&quot;btn primary&quot; id=&quot;nextBtn&quot; onclick=&quot;go(1)&quot;>Next →</button>
+        <button class=&quot;btn&quot; onclick=&quot;restart()&quot;>Restart story</button>
+      </div>
+    </div>
+
+    <div class=&quot;grid2&quot;>
+      <div class=&quot;panel&quot;>
+        <h2>Who gets pinged first (one callout near Vesper) <span class=&quot;tag illus&quot;>illustrative scores</span></h2>
+        <table>
+          <thead><tr><th>#</th><th>Responder</th><th>Routing priority</th></tr></thead>
+          <tbody id=&quot;rankBody&quot;></tbody>
+        </table>
+        <p class=&quot;rules&quot; style=&quot;margin:8px 0 0&quot;>A responder is only pinged if everyone above them didn't take it. Other responders' scores are made up and held fixed so you can see Vesper move. Real names, illustrative numbers.</p>
+      </div>
+
+      <div class=&quot;panel&quot;>
+        <h2>Vesper's &quot;do you usually say yes?&quot; score</h2>
+        <div style=&quot;display:flex;justify-content:space-between&quot;><span id=&quot;accVal&quot; class=&quot;headline&quot;>0.96</span><span class=&quot;rules&quot;>0 to 1</span></div>
+        <div class=&quot;meter&quot;><i id=&quot;accBar&quot;></i></div>
+        <div class=&quot;console&quot; id=&quot;console&quot; style=&quot;margin-top:12px&quot;>
+          <b>Handler console (Aunt Dot)</b><br>
+          <span class=&quot;status&quot; id=&quot;consoleStatus&quot;></span>
+          <div class=&quot;cnote info&quot; id=&quot;consoleLaunch&quot;></div>
+          <div class=&quot;cnote drop&quot; id=&quot;consoleText&quot;></div>
+        </div>
+        <h2 style=&quot;margin-top:14px&quot;>Try it yourself</h2>
+        <div class=&quot;nav&quot; style=&quot;margin-top:0&quot;>
+          <button class=&quot;btn&quot; onclick=&quot;act('taken')&quot;>Take ping</button>
+          <button class=&quot;btn&quot; onclick=&quot;act('down')&quot;>Turn down</button>
+          <button class=&quot;btn&quot; onclick=&quot;act('missed')&quot;>Miss ping (60s ran out)</button>
+          <button class=&quot;btn&quot; onclick=&quot;act('day')&quot;>A day passes</button>
+        </div>
+        <ol class=&quot;log&quot; id=&quot;log&quot;></ol>
+      </div>
+    </div>
+
+    <div class=&quot;panel rules&quot;>
+      <h2>Rules in this mode</h2>
+      <div class=&quot;todayonly&quot;>
+        <span class=&quot;tag real&quot;>real, from the code</span> Taken <b>+0.08</b> · Turned down <b>−0.12</b> · Missed <b>−0.12</b> (same as a &quot;no&quot;) · A day passes: <b>no change</b>, the score never recovers on its own (<code>history.py</code>, <code>offer.py</code>).
+      </div>
+      <div class=&quot;fixonly&quot;>
+        <span class=&quot;tag illus&quot;>illustrative, Wen Li and Marcus to agree</span> Taken <b>+0.08</b> · Turned down <b>−0.12</b> · Missed <b>−0.02</b> (#1 a miss is not a &quot;no&quot;) · A day passes: <b>+0.05 back toward 0.50</b> if below it (#2 scores recover) · Launch day: Vesper and the other 3 stuck responders <b>reset to 0.50</b> (#3 one-off reset).
+      </div>
+    </div>
+
+    <div class=&quot;panel&quot;>
+      <h2>Not in this prototype or this release</h2>
+      <div class=&quot;out&quot;>
+        <ul>
+          <li>Changing the 60s ping wait. A separate decision, which needs Ravi's time-to-accept data.</li>
+          <li>Proximity weighting (0.60) and overloaded responders (The Gale +62%).</li>
+          <li>The Dipped two (Corporal Ashgrove, Halfmoon). The cause isn't confirmed.</li>
+          <li>Handler phone app, shared cover, Availability Confidence.</li>
+        </ul>
+        <ul>
+          <li><b>Unknown:</b> Vesper's real stored score. Ours is a rebuild from the ping log, so Wen Li needs to confirm.</li>
+          <li><b>Unknown:</b> whether &quot;miss = no&quot; was ever intended. Wen Li needs to confirm.</li>
+          <li><b>Unknown:</b> the exact miss penalty and recovery speed. Wen Li and Marcus need to agree these.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Ranking and &quot;pings this week&quot; are simplified to show the effect: only Vesper's score changes, and pings per week come from Vesper's place on the list. The real routing also uses travel time and skills. Real data points: Vesper went from 0.96 to 0.00 in our rebuild, and from about 14 pings a week to 0–1 (rook-database, 29 Jun–6 Sep 2026).
+</footer>
+
+<script>
+  // Other responders' total routing priority, held fixed (illustrative).
+  const OTHERS = [
+    [&quot;The Gale&quot;, 0.78], [&quot;Sgt. Falkirk&quot;, 0.74], [&quot;Nightwell&quot;, 0.70],
+    [&quot;Stormwrack&quot;, 0.66], [&quot;Captain Vantage&quot;, 0.62], [&quot;The Longcast&quot;, 0.60]
+  ];
+  // Vesper's total = proximity and skills part (held fixed) + 0.25 x score.
+  const VESPER_BASE = 0.57;
+  const PINGS_BY_RANK = [14, 12, 10, 6, 3, 1, 0];
+
+  const RULES = {
+    today: { taken: 0.08, down: -0.12, missed: -0.12, recover: 0 },
+    fix:   { taken: 0.08, down: -0.12, missed: -0.02, recover: 0.05 }
+  };
+
+  const STORIES = {
+    today: [
+      { acc: 0.96, ping: null, text: &quot;<b>12 Aug, release day.</b> Vesper has a strong record (81% of pings taken) and sits near the top of the list, getting about 14 pings a week.&quot; },
+      { acc: 0.96, ping: &quot;count&quot;, text: &quot;<b>A ping arrives.</b> The ping wait is now 60 seconds, down from 90. Vesper is mid-task and can't reach the phone in time.&quot; },
+      { acc: 0.84, ping: &quot;missed&quot;, text: &quot;<b>Missed.</b> The 60 seconds ran out and the ping went to the next person. The code counts this exactly like a \&quot;no\&quot;: <b>−0.12</b>.&quot; },
+      { acc: 0.36, ping: null, text: &quot;<b>12–16 Aug.</b> More misses in the first days. Each one costs −0.12, the same as turning a callout down. Vesper drops down the list.&quot; },
+      { acc: 0.00, ping: null, text: &quot;<b>Late August.</b> The score hits <b>0.00</b>. Vesper is now last, so pings almost never reach the phone, and there's no ping to take to earn the score back.&quot; },
+      { acc: 0.00, ping: null, text: &quot;<b>Weeks later.</b> Nothing changes. The score never recovers on its own. Vesper is still marked available and gets 0–1 pings a week, and <b>nobody is told why</b>.&quot; }
+    ],
+    fix: [
+      { acc: 0.50, ping: null, text: &quot;<b>Launch day (#3 one-off reset).</b> Vesper's score is reset from 0.00 to 0.50. Vesper is back in the middle of the list (#4), at about 6 pings a week, rising as Vesper takes them. Vesper and Aunt Dot are told what changed (see the phone and the console).&quot; },
+      { acc: 0.50, ping: &quot;count&quot;, text: &quot;<b>A ping arrives.</b> The ping wait is still 60 seconds (not changed in this release). Vesper can't reach the phone in time.&quot; },
+      { acc: 0.48, ping: &quot;missed&quot;, text: &quot;<b>Missed (#1 a miss is not a \&quot;no\&quot;).</b> The ping still goes to the next person so the callout is covered, but a miss costs only <b>−0.02</b>, not −0.12.&quot; },
+      { acc: 0.50, ping: null, text: &quot;<b>A day passes (#2 scores recover).</b> Vesper's score drifts back toward 0.50 while Vesper is available. A bad day isn't permanent.&quot; },
+      { acc: 0.66, ping: &quot;taken&quot;, text: &quot;<b>Vesper takes pings again.</b> Each one taken adds +0.08, and Vesper climbs the list.&quot; },
+      { acc: 0.86, ping: null, text: &quot;<b>Two weeks later.</b> <i>(Illustrative.)</i> Vesper is back at the top and back to about 14 pings a week, Vesper's pre-4.2 level and the brief's success measure. The ping wait is still 60s, so some pings will still be missed, but a miss no longer sinks Vesper.&quot; }
+    ]
+  };
+
+  let mode = &quot;today&quot;, step = 0, acc = STORIES.today[0].acc, log = [], timer = null;
+
+  function clamp(x) { return Math.max(0, Math.min(1, Math.round(x * 100) / 100)); }
+  function vesperTotal() { return VESPER_BASE + 0.25 * acc; }
+  function rank() {
+    const all = OTHERS.map(([n, s]) => ({ n, s })).concat([{ n: &quot;Vesper&quot;, s: vesperTotal(), me: true }]);
+    all.sort((a, b) => b.s - a.s);
+    return all;
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.body.className = &quot;mode-&quot; + m;
+    document.getElementById(&quot;mTodayBtn&quot;).classList.toggle(&quot;on&quot;, m === &quot;today&quot;);
+    document.getElementById(&quot;mFixBtn&quot;).classList.toggle(&quot;on&quot;, m === &quot;fix&quot;);
+    restart();
+  }
+
+  function restart() { step = 0; log = []; applyStep(); }
+  function go(d) { step = Math.max(0, Math.min(STORIES[mode].length - 1, step + d)); applyStep(); }
+
+  function applyStep() {
+    const s = STORIES[mode][step];
+    acc = s.acc;
+    document.getElementById(&quot;storyText&quot;).innerHTML = s.text;
+    document.getElementById(&quot;stepNo&quot;).textContent = &quot;Step &quot; + (step + 1) + &quot; of &quot; + STORIES[mode].length;
+    document.getElementById(&quot;backBtn&quot;).disabled = step === 0;
+    document.getElementById(&quot;nextBtn&quot;).disabled = step === STORIES[mode].length - 1;
+    showPing(s.ping);
+    render();
+  }
+
+  function showPing(kind) {
+    const card = document.getElementById(&quot;pingCard&quot;), cnt = document.getElementById(&quot;pingCount&quot;),
+          ring = document.getElementById(&quot;pingRing&quot;), msg = document.getElementById(&quot;pingMsg&quot;);
+    clearInterval(timer);
+    card.className = &quot;ping&quot;;
+    if (!kind) return;
+    card.classList.add(&quot;show&quot;);
+    if (kind === &quot;count&quot;) {
+      let t = 60; cnt.textContent = &quot;60s&quot;; ring.style.width = &quot;100%&quot;; msg.textContent = &quot;Tap to take it&quot;;
+      timer = setInterval(() => {
+        t -= 3; if (t <= 0) { t = 0; clearInterval(timer); msg.textContent = &quot;Time's up…&quot;; }
+        cnt.textContent = t + &quot;s&quot;; ring.style.width = (t / 60 * 100) + &quot;%&quot;;
+      }, 100);
+    } else if (kind === &quot;missed&quot;) {
+      card.classList.add(&quot;missed&quot;); cnt.textContent = &quot;Missed&quot;; ring.style.width = &quot;0%&quot;;
+      msg.textContent = &quot;This callout has gone to someone else.&quot;;
+    } else if (kind === &quot;taken&quot;) {
+      card.classList.add(&quot;taken&quot;); cnt.textContent = &quot;Taken&quot;; ring.style.width = &quot;100%&quot;;
+      msg.textContent = &quot;You're on this callout.&quot;;
+    } else if (kind === &quot;down&quot;) {
+      card.classList.add(&quot;down&quot;); cnt.textContent = &quot;Turned down&quot;; ring.style.width = &quot;0%&quot;;
+      msg.textContent = &quot;This callout has gone to someone else.&quot;;
+    }
+  }
+
+  function act(kind) {
+    const r = RULES[mode];
+    const before = acc;
+    if (kind === &quot;day&quot;) {
+      if (r.recover &amp;&amp; acc < 0.5) acc = clamp(Math.min(0.5, acc + r.recover));
+      showPing(null);
+    } else {
+      acc = clamp(acc + r[kind]);
+      showPing(kind);
+    }
+    const names = { taken: &quot;Took a ping&quot;, down: &quot;Turned down a ping&quot;, missed: &quot;Missed a ping&quot;, day: &quot;A day passed&quot; };
+    const d = Math.round((acc - before) * 100) / 100;
+    log.unshift(names[kind] + &quot;: &quot; + before.toFixed(2) + &quot; → &quot; + acc.toFixed(2) + (d === 0 ? &quot; (no change)&quot; : &quot;&quot;));
+    render();
+  }
+
+  function render() {
+    const list = rank();
+    const pos = list.findIndex(x => x.me);
+    const pings = PINGS_BY_RANK[pos];
+
+    document.getElementById(&quot;rankBody&quot;).innerHTML = list.map((x, i) =>
+      `<tr class=&quot;${x.me ? &quot;me&quot; : &quot;&quot;}&quot;><td>${i + 1}</td><td>${x.n}</td><td>${x.s.toFixed(2)}</td></tr>`).join(&quot;&quot;);
+
+    const av = document.getElementById(&quot;accVal&quot;);
+    av.textContent = acc.toFixed(2);
+    av.className = &quot;headline &quot; + (acc < 0.3 ? &quot;bad&quot; : acc >= 0.5 ? &quot;good&quot; : &quot;&quot;);
+    const bar = document.getElementById(&quot;accBar&quot;);
+    bar.style.width = (acc * 100) + &quot;%&quot;;
+    bar.style.background = acc < 0.3 ? &quot;var(--bad)&quot; : acc >= 0.5 ? &quot;var(--good)&quot; : &quot;var(--accent)&quot;;
+
+    document.getElementById(&quot;phPings&quot;).textContent = pings <= 1 ? &quot;0–1&quot; : &quot;~&quot; + pings;
+    document.getElementById(&quot;phPingsNote&quot;).textContent =
+      pings >= 10 ? &quot;About the same as before 4.2&quot; : pings >= 3 ? &quot;Fewer than usual&quot; : &quot;Phone has gone quiet&quot;;
+    document.getElementById(&quot;phQuiet&quot;).textContent =
+      pings <= 1 ? &quot;No pings in days. You're still marked available.&quot; : &quot;&quot;;
+
+    // Handler console: always visible
+    document.getElementById(&quot;consoleStatus&quot;).innerHTML =
+      &quot;<b>Vesper</b> · Available · #&quot; + (pos + 1) + &quot; of &quot; + list.length + &quot; · &quot; + (pings <= 1 ? &quot;0–1&quot; : &quot;~&quot; + pings) + &quot; pings this week&quot;;
+
+    // Must-have: launch-day notice (fix mode, first step, before any try-it action)
+    const launch = mode === &quot;fix&quot; &amp;&amp; step === 0 &amp;&amp; log.length === 0;
+    const n = document.getElementById(&quot;phNotice&quot;), cl = document.getElementById(&quot;consoleLaunch&quot;), cd = document.getElementById(&quot;consoleText&quot;);
+    cl.classList.toggle(&quot;show&quot;, launch);
+    if (launch) {
+      cl.innerHTML = &quot;<b>Rook update:</b> Vesper's routing priority was reset today, together with Farlight, The Undertow and Meteor Mite. Missed pings now cost much less. Contact: Rook support.&quot;;
+    }
+
+    // Nice to have: show the drop (never on launch day)
+    const nice = document.getElementById(&quot;nice&quot;).checked;
+    const dropped = pos >= 3 &amp;&amp; !launch &amp;&amp; (mode === &quot;today&quot; || acc < 0.5);
+    n.className = &quot;notice&quot; + (launch ? &quot; info show&quot; : (nice &amp;&amp; dropped ? &quot; show&quot; : &quot;&quot;));
+    cd.classList.toggle(&quot;show&quot;, nice &amp;&amp; dropped);
+    if (launch) {
+      n.innerHTML = &quot;<b>Rook update:</b> we changed how missed pings count, and reset your place in the list today. This wasn't caused by anything you did. Questions: your handler or Rook support.&quot;;
+    } else if (nice &amp;&amp; dropped) {
+      n.innerHTML = &quot;<b>Heads up:</b> missed pings this week have lowered your place in the list. You may be offered fewer callouts. Taking the next ping helps.&quot;;
+      cd.innerHTML = &quot;<span class=\&quot;tag later\&quot;>later</span> <b>Vesper</b> has dropped to #&quot; + (pos + 1) + &quot; of &quot; + list.length + &quot; for nearby callouts, mostly from missed pings. Expected pings this week: &quot; + (pings <= 1 ? &quot;0–1&quot; : &quot;~&quot; + pings) + &quot;.&quot;;
+    }
+
+    document.getElementById(&quot;log&quot;).innerHTML = log.slice(0, 12).map(l => &quot;<li>&quot; + l + &quot;</li>&quot;).join(&quot;&quot;);
+  }
+
+  applyStep();
+</script>
+</body>
+</html>
+" title="Clickable prototype: Vesper's phone today vs with the fix"></iframe>
+    <div class="card">
+      <h3>Reviewed before sharing <i class="lab o">“</i></h3>
+      <div class="small muted">5 simulated responder + handler pairs, built from real interviews and tickets</div>
+      <div class="pairs">
+        <div class="p" data-tip="Vesper + Aunt Dot"><div class="av sm bg-blue">VE</div>+<div class="av sm bg-orange">AD</div></div>
+        <div class="p" data-tip="Farlight + Linda Pruitt"><div class="av sm bg-blue">FL</div>+<div class="av sm bg-orange">LP</div></div>
+        <div class="p" data-tip="Captain Vantage + Mr. Ambrose"><div class="av sm bg-blue">CV</div>+<div class="av sm bg-orange">MA</div></div>
+        <div class="p" data-tip="Halfmoon + Simone Fischer"><div class="av sm bg-blue">HM</div>+<div class="av sm bg-orange">SF</div></div>
+        <div class="p" data-tip="The Gale (and Meteor Mite) + Kip"><div class="av sm bg-blue">TG</div>+<div class="av sm bg-orange">KP</div></div>
+      </div>
+      <div class="chips" style="margin-bottom:8px"><span class="chip small" style="color:var(--blue)">Responders · Sonnet</span><span class="chip small" style="color:var(--orange)">Handlers · Haiku</span><span class="chip small" style="color:var(--violet)">Opus moderates + fact-checks</span></div>
+      <div class="small muted">Both groups signed off after 3 rounds. 7 must-fixes, all made:</div>
+      <ul class="ticks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Numbers match story and screen</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Says the 60s wait stays</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>"Illustrative" tags</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Cause "not confirmed"</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Launch notice, no blame</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>"Who this covers" panel</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Handler console visible</li>
+      </ul>
+      <div class="row small" style="color:var(--amber)"><svg class="ico"><use href="#i-chat"/></svg>Before customers: reply to the 83 open tickets</div>
+      <p class="small" style="margin:10px 0 0"><a href="#" onclick="openProto(event)">Open full screen ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Module 6 -->
+<section class="slide" data-title="Sidekicks">
+  <div class="kicker">Module 6 · Sidekicks</div>
+  <h2>Making it repeatable: skills and a Monday check</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3><code>/case-builder</code></h3>
+      <div class="small muted">Modules 1–5 as one pipeline for any Rook problem</div>
+      <div class="pipe">
+        <div class="nd" data-tip="Context"><svg class="ico"><use href="#i-search"/></svg></div><div class="ln"></div>
+        <div class="nd" data-tip="Customer voice"><svg class="ico"><use href="#i-mic"/></svg></div><div class="ln"></div>
+        <div class="nd" data-tip="Data"><svg class="ico"><use href="#i-db"/></svg></div><div class="ln"></div>
+        <div class="nd" data-tip="Hypotheses"><svg class="ico"><use href="#i-bulb"/></svg></div><div class="ln"></div>
+        <div class="nd" data-tip="Brief"><svg class="ico"><use href="#i-doc"/></svg></div><div class="ln"></div>
+        <div class="nd" data-tip="Prototype"><svg class="ico"><use href="#i-cursor"/></svg></div><div class="ln"></div>
+        <div class="nd" data-tip="Persona review"><svg class="ico"><use href="#i-users"/></svg></div>
+      </div>
+      <div class="chips"><span class="chip small"><svg class="ico" style="width:16px;height:16px;color:var(--green)"><use href="#i-check"/></svg>1 approval up front</span><span class="chip small" data-tip="For example, when sources disagree"><span style="width:2px;height:12px;background:var(--amber)"></span>stops only at a failed gate</span><span class="chip small"><i class="lab f">✓</i><i class="lab o">“</i><i class="lab u">?</i> everywhere</span></div>
+    </div>
+    <div class="card">
+      <h3><code>review-checklist</code> · Lab A</h3>
+      <div class="small muted">8 checks on any brief, verified against rook-wiki + rook-database</div>
+      <div class="checks8">
+        <div><svg class="ico"><use href="#i-users"/></svg>decision & owner</div>
+        <div><svg class="ico"><use href="#i-timer"/></svg>still current</div>
+        <div><svg class="ico"><use href="#i-search"/></svg>evidence</div>
+        <div><svg class="ico"><use href="#i-target"/></svg>scope & success</div>
+        <div><svg class="ico"><use href="#i-chat"/></svg>customer view</div>
+        <div><svg class="ico"><use href="#i-lock"/></svg>confidential</div>
+        <div><svg class="ico"><use href="#i-book"/></svg>Rook terms</div>
+        <div><svg class="ico"><use href="#i-page"/></svg>one page</div>
+      </div>
+      <div class="lesson small" style="margin-bottom:6px;align-items:flex-start"><svg class="ico" style="color:var(--green)"><use href="#i-check"/></svg><span>On my own brief it flagged an unsupported "Fact" ("Wen flagged this in 2019"). <b>Fixed.</b></span></div>
+      <div class="lesson small" style="margin:0;align-items:flex-start"><svg class="ico" style="color:var(--green)"><use href="#i-check"/></svg><span>A review of the whole repo caught Vesper's number (12 in the brief vs 14 in the data). <b>Fixed: ~14.</b></span></div>
+    </div>
+    <div class="card">
+      <h3>Monday scheduled task · Lab B</h3>
+      <div class="row small muted"><div class="cal"><div>MON</div><div>8:40</div></div><span>Singapore time · reviews all briefs → <code>monday-run.md</code></span></div>
+      <div class="briefs4">
+        <div class="first" data-tip="My pick: locked into 4.3, and it would add a second approval step to a queue customers already say is too slow."><span>Requisition Approval Chains</span><span class="badge bg-red">send back first “</span></div>
+        <div><span>Handler Phone App</span><span class="badge bg-amber">send back</span></div>
+        <div><span>Bulk Callout</span><span class="badge bg-grey">shipped 4.1 · archive</span></div>
+        <div><span>Routing Override Audit Log</span><span class="badge bg-grey">shipped 4.0 · archive</span></div>
+      </div>
+      <p class="small dim" style="margin:8px 0 0"><i class="lab f">✓</i> all 4 need sending back · <i class="lab o">“</i> my pick for first</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3>What I learned</h3>
+      <div class="lesson"><div class="ibox bg-blue"><svg class="ico"><use href="#i-layers"/></svg></div>Check each source alone, then compare. The disagreements are the insight.</div>
+      <div class="lesson"><div class="ibox bg-red"><svg class="ico"><use href="#i-target"/></svg></div>Defend one number you can re-run yourself.</div>
+      <div class="lesson"><div class="ibox bg-amber"><svg class="ico"><use href="#i-users"/></svg></div>Use simulated reviewers, but fact-check everything they say.</div>
+      <div class="lesson" style="margin:0"><div class="ibox bg-violet"><svg class="ico"><use href="#i-bot"/></svg></div>Turn what worked into skills, so the next problem starts from a process.</div>
+    </div>
+    <div class="card">
+      <h3>Still open → who answers <i class="lab u">?</i></h3>
+      <div class="owner"><div class="av sm bg-violet">WL</div><div class="av sm bg-green" style="margin-left:-14px">MO</div><div class="q2">Is the cause confirmed? Real fix values?</div></div>
+      <div class="owner"><div class="av sm bg-blue">RM</div><div class="q2">Official acceptance and time-to-accept numbers</div></div>
+      <div class="owner"><div class="av sm bg-red">NH</div><div class="q2">Replies to the 83 open tickets</div></div>
+      <div class="owner" style="margin:0"><div class="av sm bg-amber">HA</div><div class="q2">Approve must-haves #1–3</div></div>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <button id="prev" onclick="show(cur-1)">← Back</button>
+  <div class="navdots" id="dots"></div>
+  <span id="count"></span>
+  <button id="next" onclick="show(cur+1)">Next →</button>
+</nav>
+
+<script>
+  function openProto(e) { e.preventDefault(); const h = document.getElementById('protoFrame').getAttribute('srcdoc'); window.open(URL.createObjectURL(new Blob([h], { type: 'text/html' })), '_blank'); }
+  const slides = [...document.querySelectorAll('.slide')];
+  let cur = 0;
+  const dots = document.getElementById('dots');
+  slides.forEach((s, i) => { const d = document.createElement('span'); d.title = s.dataset.title; d.onclick = () => show(i); dots.appendChild(d); });
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === cur));
+    document.getElementById('count').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === slides.length - 1;
+    history.replaceState(null, '', '#' + (cur + 1));
+    requestAnimationFrame(() => slides.forEach((s, j) => {
+      s.querySelectorAll('.bars i').forEach(b => b.style.height = j === cur ? b.dataset.h + '%' : '0');
+      s.querySelectorAll('.strength i').forEach(b => b.style.width = j === cur ? b.dataset.w + '%' : '0');
+    }));
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  });
+
+  const dot = (n, c) => `<span data-tip="${n}" style="background:${c}"></span>`;
+  document.getElementById('gLost').innerHTML = ["Vesper","Farlight","The Undertow","Meteor Mite"].map(n => dot(n, 'var(--red)')).join('');
+  document.getElementById('gDip').innerHTML = ["Corporal Ashgrove","Halfmoon"].map(n => dot(n, 'var(--amber)')).join('');
+  document.getElementById('gGain').innerHTML = ["The Gale (+62%)","Sgt. Falkirk (+60%)","Captain Vantage","Cindermark","Ironvale","Nightwell","Sgt. Bulwark","Stormwrack","The Drift","The Longcast"].map(n => dot(n, 'var(--green)')).join('');
+
+  // Chart: Vesper vs The Gale, pings per week (rook-database, weeks starting Monday)
+  const WEEKS = ["29 Jun","6 Jul","13 Jul","20 Jul","27 Jul","3 Aug","10 Aug","17 Aug","24 Aug","31 Aug"];
+  const SERIES = [
+    { name: "Vesper",   color: "var(--series-1)", v: [14,13,15,14,13,14,12,5,2,1] },
+    { name: "The Gale", color: "var(--series-2)", v: [13,12,13,14,13,13,15,17,20,21] }
+  ];
+  (function chart() {
+    const W = 620, H = 320, m = { l: 36, r: 84, t: 14, b: 34 };
+    const x = i => m.l + i * (W - m.l - m.r) / (WEEKS.length - 1);
+    const y = v => m.t + (1 - v / 24) * (H - m.t - m.b);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Line chart: Vesper fell from about 14 pings a week to 1 after 12 August, while The Gale rose from about 13 to 21.');
+    let html = '<g class="grid">';
+    [0, 6, 12, 18, 24].forEach(t => html += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/>`);
+    html += '</g><g class="axis">';
+    [0, 6, 12, 18, 24].forEach(t => html += `<text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`);
+    WEEKS.forEach((w, i) => { if (i % 2 === 0 || i === WEEKS.length - 1) html += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${w}</text>`; });
+    html += '</g>';
+    const mx = x(6) + (x(7) - x(6)) * 2 / 7;
+    html += `<line x1="${mx}" x2="${mx}" y1="${m.t}" y2="${H - m.b}" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    html += `<text x="${mx + 6}" y="${m.t + 12}" fill="#9aa3b5" font-size="12">4.2</text>`;
+    SERIES.forEach(s => {
+      const d = s.v.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(' ');
+      html += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      s.v.forEach((v, i) => html += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}" stroke="#161b26" stroke-width="2"/>`);
+      const last = s.v.length - 1;
+      html += `<text class="lbl" x="${x(last) + 10}" y="${y(s.v[last]) + 4}">${s.name} ${s.v[last]}</text>`;
+    });
+    html += `<line id="cross" y1="${m.t}" y2="${H - m.b}" stroke="#9aa3b5" stroke-width="1" visibility="hidden"/>`;
+    html += `<rect id="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    svg.innerHTML = html;
+    const box = document.getElementById('viz');
+    box.insertBefore(svg, box.firstChild);
+    const tip = document.getElementById('tip'), cross = svg.getElementById('cross');
+    svg.getElementById('hit').addEventListener('mousemove', e => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const i = Math.max(0, Math.min(WEEKS.length - 1, Math.round((p.x - m.l) / ((W - m.l - m.r) / (WEEKS.length - 1)))));
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+      tip.innerHTML = `<b>Week of ${WEEKS[i]}</b><br>` + SERIES.map(s => `<span style="display:inline-block;width:10px;height:3px;background:${s.color};vertical-align:middle;margin-right:5px"></span>${s.name}: ${s.v[i]}`).join('<br>');
+      const r = box.getBoundingClientRect();
+      tip.style.display = 'block';
+      tip.style.left = Math.min(e.clientX - r.left + 12, r.width - 150) + 'px';
+      tip.style.top = (e.clientY - r.top - 10) + 'px';
+    });
+    svg.getElementById('hit').addEventListener('mouseleave', () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); });
+    document.getElementById('vizTable').innerHTML =
+      '<thead><tr><th>Week of</th>' + SERIES.map(s => `<th>${s.name}</th>`).join('') + '</tr></thead>' +
+      WEEKS.map((w, i) => `<tr><td>${w}</td>` + SERIES.map(s => `<td>${s.v[i]}</td>`).join('') + '</tr>').join('');
+  })();
+
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
