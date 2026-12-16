@@ -41,6 +41,26 @@ suggest to me what is best to answer "I would send back ___ first, because ___"
 
 capture the shorter version answer and help me commit to my main
 
+### 7.
+
+Review my claude-code-for-oms-final repo and tell me what i found from Module 1 - 6
+
+### 8.
+
+build the final-presentation.html and add in the prototype
+
+### 9.
+
+make the presentation in dark mode and make it less wordy. replace the words where possible with picture, icon, diagrams so that it look interactive but keeping the message/content/information the same across all 7 slides
+
+### 10.
+
+fix the issue in slide six where i cannot view the prototype
+
+### 11.
+
+check if there is anything else i missed to complete all the assign from module 1-6
+
 ---
 
 ## What I found
