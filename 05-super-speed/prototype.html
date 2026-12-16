@@ -226,7 +226,7 @@
 </main>
 
 <footer>
-  Ranking and "pings this week" are simplified to show the effect: only Vesper's score changes, and pings per week come from Vesper's place on the list. The real routing also uses travel time and skills. Real data points: Vesper went from 0.96 to 0.00 in our rebuild, and from about 12 pings a week to 0–1 (rook-database, 29 Jun–6 Sep 2026).
+  Ranking and "pings this week" are simplified to show the effect: only Vesper's score changes, and pings per week come from Vesper's place on the list. The real routing also uses travel time and skills. Real data points: Vesper went from 0.96 to 0.00 in our rebuild, and from about 14 pings a week to 0–1 (rook-database, 29 Jun–6 Sep 2026).
 </footer>
 
 <script>
@@ -237,7 +237,7 @@
   ];
   // Vesper's total = proximity and skills part (held fixed) + 0.25 x score.
   const VESPER_BASE = 0.57;
-  const PINGS_BY_RANK = [12, 12, 10, 6, 3, 1, 0];
+  const PINGS_BY_RANK = [14, 12, 10, 6, 3, 1, 0];
 
   const RULES = {
     today: { taken: 0.08, down: -0.12, missed: -0.12, recover: 0 },
@@ -246,7 +246,7 @@
 
   const STORIES = {
     today: [
-      { acc: 0.96, ping: null, text: "<b>12 Aug, release day.</b> Vesper has a strong record (81% of pings taken) and sits near the top of the list, getting about 12 pings a week." },
+      { acc: 0.96, ping: null, text: "<b>12 Aug, release day.</b> Vesper has a strong record (81% of pings taken) and sits near the top of the list, getting about 14 pings a week." },
       { acc: 0.96, ping: "count", text: "<b>A ping arrives.</b> The ping wait is now 60 seconds, down from 90. Vesper is mid-task and can't reach the phone in time." },
       { acc: 0.84, ping: "missed", text: "<b>Missed.</b> The 60 seconds ran out and the ping went to the next person. The code counts this exactly like a \"no\": <b>−0.12</b>." },
       { acc: 0.36, ping: null, text: "<b>12–16 Aug.</b> More misses in the first days. Each one costs −0.12, the same as turning a callout down. Vesper drops down the list." },
@@ -259,7 +259,7 @@
       { acc: 0.48, ping: "missed", text: "<b>Missed (#1 a miss is not a \"no\").</b> The ping still goes to the next person so the callout is covered, but a miss costs only <b>−0.02</b>, not −0.12." },
       { acc: 0.50, ping: null, text: "<b>A day passes (#2 scores recover).</b> Vesper's score drifts back toward 0.50 while Vesper is available. A bad day isn't permanent." },
       { acc: 0.66, ping: "taken", text: "<b>Vesper takes pings again.</b> Each one taken adds +0.08, and Vesper climbs the list." },
-      { acc: 0.82, ping: null, text: "<b>Two weeks later.</b> <i>(Illustrative.)</i> Vesper is back near the top and back to about 12 pings a week, which is the brief's success measure. The ping wait is still 60s, so some pings will still be missed, but a miss no longer sinks Vesper." }
+      { acc: 0.86, ping: null, text: "<b>Two weeks later.</b> <i>(Illustrative.)</i> Vesper is back at the top and back to about 14 pings a week, Vesper's pre-4.2 level and the brief's success measure. The ping wait is still 60s, so some pings will still be missed, but a miss no longer sinks Vesper." }
     ]
   };
 
