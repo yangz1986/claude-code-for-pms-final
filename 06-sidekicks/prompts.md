@@ -29,4 +29,4 @@ GitHub.
 
 **Lab A, the skill:** My skill checks ___, and on my director brief it flagged ___.
 
-**Lab B, the schedule:** I would send back ___ first, because ___.
+**Lab B, the schedule:** I would send back **Requisition Approval Chains** first, because it's locked into 4.3 and would add a second approval step to a queue customers already say is too slow.
