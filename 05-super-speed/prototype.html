@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype: Getting Vesper pinged again</title>
+<title>Prototype: Getting the four stuck responders pinged again</title>
 <style>
   :root {
     --ink: #1d2330; --muted: #5b6475; --line: #d9dde5; --bg: #f5f6f8; --card: #fff;
@@ -33,10 +33,10 @@
   .notch { width: 90px; height: 6px; background: #11151d; border-radius: 4px; margin: -8px auto 4px; }
   .who { display: flex; justify-content: space-between; align-items: center; }
   .who b { font-size: 18px; }
-  .pill { font-size: 12px; padding: 3px 9px; border-radius: 20px; background: var(--good-bg); color: var(--good); font-weight: 600; }
+  .pill { font-size: 15px; padding: 4px 11px; border-radius: 20px; background: var(--good-bg); color: var(--good); font-weight: 600; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
   .stat .big { font-size: 30px; font-weight: 700; }
-  .stat small { color: var(--muted); }
+  .stat small { color: var(--muted); font-size: 14px; }
   .ping { border-radius: 14px; padding: 14px; background: var(--accent); color: #fff; display: none; }
   .ping.show { display: block; }
   .ping.missed { background: #6b7280; }
@@ -47,7 +47,8 @@
   .ring i { display: block; height: 100%; background: #fff; width: 100%; }
   .notice { display: none; border-radius: 14px; padding: 12px; background: var(--warn-bg); color: var(--warn); border: 1px dashed var(--warn); font-size: 14px; }
   .notice.show { display: block; }
-  .quiet { color: var(--muted); text-align: center; font-size: 13px; margin-top: auto; }
+  .notice.info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+  .quiet { color: var(--muted); text-align: center; font-size: 14px; margin-top: auto; }
 
   /* Right side */
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
@@ -70,8 +71,18 @@
   .log { font-size: 13px; color: var(--muted); max-height: 150px; overflow: auto; margin: 8px 0 0; padding-left: 18px; }
   .rules { font-size: 13px; color: var(--muted); }
   .rules b { color: var(--ink); }
-  .console { border: 1px dashed var(--warn); background: var(--warn-bg); border-radius: 12px; padding: 12px; display: none; font-size: 14px; }
-  .console.show { display: block; }
+  .console { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 16px; }
+  .console .status { font-size: 16px; }
+  .console .cnote { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 9px; font-size: 15px; }
+  .console .cnote.show { display: block; }
+  .console .cnote.info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+  .console .cnote.drop { background: var(--warn-bg); color: var(--warn); border: 1px dashed var(--warn); }
+  .top { padding: 0 28px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .top { grid-template-columns: 1fr; } }
+  .top .panel { margin-bottom: 0; }
+  .limits { border-left: 5px solid var(--warn); }
+  .limits p { margin: 0 0 8px; }
+  .covers table td { vertical-align: top; font-size: 14px; }
   .out { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 1100px) { .out { grid-template-columns: 1fr; } }
   .out ul { margin: 0; padding-left: 18px; }
@@ -86,7 +97,7 @@
 <body class="mode-today">
 
 <header>
-  <h1>Getting Vesper pinged again: clickable prototype</h1>
+  <h1>Getting the four stuck responders pinged again: Vesper's story</h1>
   <p class="sub">For Helen Achebe · goes with <code>05-super-speed/brief.md</code> · Rook Dispatch, Dec 2026. A <b>ping</b> is one callout offered to one responder's phone. <b>Routing priority</b> is the score that decides who gets pinged first.</p>
 </header>
 
@@ -98,6 +109,23 @@
   <label class="toggle"><input type="checkbox" id="nice" onchange="render()"> Show the drop <span class="tag later">Nice to have · later, not in this release</span></label>
 </div>
 
+<section class="top">
+  <div class="panel limits">
+    <h2>Read this first: what this fix does not do</h2>
+    <p><b>The 60s ping wait stays.</b> Vesper will still miss some pings when the phone is out of reach. This fix stops a miss from costing a responder their place in the list. It does not fix the race to the phone.<br>
+    <span class="rules"><b>Open question:</b> should the ping wait change? Owner: Ravi Menon (time-to-accept data). Date: TBD.</span></p>
+    <p style="margin:0"><b>Cause: most likely</b> the old rule that counts a miss the same as a "no", combined with the shorter 60s wait. <b>Not confirmed. Wen Li to confirm.</b></p>
+  </div>
+  <div class="panel covers">
+    <h2>Who this covers</h2>
+    <table>
+      <tr><td><b>Lost four</b><br><span class="rules">~12 → 0–1 pings/week</span></td><td>Vesper, Farlight, The Undertow, Meteor Mite. <b>Covered:</b> one-off reset at launch, plus the scoring fix.</td></tr>
+      <tr><td><b>Dipped two</b><br><span class="rules">−27–30%</span></td><td>Corporal Ashgrove, Halfmoon. <b>Not fixed by this.</b> Cause unknown. Next step: Wen Li explains their ranking. Owner: TBD.</td></tr>
+      <tr><td><b>Gained</b><br><span class="rules">the other 10</span></td><td>The Gale (+62%) and others. Total pings are flat, so they <b>will likely get somewhat fewer pings</b> as the four come back. This fix does <b>not</b> solve overload.</td></tr>
+    </table>
+  </div>
+</section>
+
 <main>
   <!-- Phone -->
   <div>
@@ -106,7 +134,7 @@
         <div class="notch"></div>
         <div class="who"><b>Vesper</b><span class="pill">Available</span></div>
         <div class="stat">
-          <small>Pings this week</small>
+          <small>Pings this week <span class="tag illus">illustrative</span></small>
           <div class="big" id="phPings">12</div>
           <small id="phPingsNote">About the same as before 4.2</small>
         </div>
@@ -139,12 +167,12 @@
 
     <div class="grid2">
       <div class="panel">
-        <h2>Who gets pinged first (one callout near Vesper)</h2>
+        <h2>Who gets pinged first (one callout near Vesper) <span class="tag illus">illustrative scores</span></h2>
         <table>
           <thead><tr><th>#</th><th>Responder</th><th>Routing priority</th></tr></thead>
           <tbody id="rankBody"></tbody>
         </table>
-        <p class="rules" style="margin:8px 0 0">A responder is only pinged if everyone above them didn't take it. Other responders' scores are held fixed so you can see Vesper move.</p>
+        <p class="rules" style="margin:8px 0 0">A responder is only pinged if everyone above them didn't take it. Other responders' scores are made up and held fixed so you can see Vesper move. Real names, illustrative numbers.</p>
       </div>
 
       <div class="panel">
@@ -152,8 +180,10 @@
         <div style="display:flex;justify-content:space-between"><span id="accVal" class="headline">0.96</span><span class="rules">0 to 1</span></div>
         <div class="meter"><i id="accBar"></i></div>
         <div class="console" id="console" style="margin-top:12px">
-          <b>Handler console</b> <span class="tag later">later</span><br>
-          <span id="consoleText"></span>
+          <b>Handler console (Aunt Dot)</b><br>
+          <span class="status" id="consoleStatus"></span>
+          <div class="cnote info" id="consoleLaunch"></div>
+          <div class="cnote drop" id="consoleText"></div>
         </div>
         <h2 style="margin-top:14px">Try it yourself</h2>
         <div class="nav" style="margin-top:0">
@@ -207,7 +237,7 @@
   ];
   // Vesper's total = proximity and skills part (held fixed) + 0.25 x score.
   const VESPER_BASE = 0.57;
-  const PINGS_BY_RANK = [14, 12, 10, 6, 3, 1, 0];
+  const PINGS_BY_RANK = [12, 12, 10, 6, 3, 1, 0];
 
   const RULES = {
     today: { taken: 0.08, down: -0.12, missed: -0.12, recover: 0 },
@@ -224,12 +254,12 @@
       { acc: 0.00, ping: null, text: "<b>Weeks later.</b> Nothing changes. The score never recovers on its own. Vesper is still marked available and gets 0–1 pings a week, and <b>nobody is told why</b>." }
     ],
     fix: [
-      { acc: 0.50, ping: null, text: "<b>Launch day (#3 one-off reset).</b> Vesper's score is reset from 0.00 to 0.50. Vesper is back in the middle of the list and pings start arriving again." },
+      { acc: 0.50, ping: null, text: "<b>Launch day (#3 one-off reset).</b> Vesper's score is reset from 0.00 to 0.50. Vesper is back in the middle of the list (#4), at about 6 pings a week, rising as Vesper takes them. Vesper and Aunt Dot are told what changed (see the phone and the console)." },
       { acc: 0.50, ping: "count", text: "<b>A ping arrives.</b> The ping wait is still 60 seconds (not changed in this release). Vesper can't reach the phone in time." },
       { acc: 0.48, ping: "missed", text: "<b>Missed (#1 a miss is not a \"no\").</b> The ping still goes to the next person so the callout is covered, but a miss costs only <b>−0.02</b>, not −0.12." },
       { acc: 0.50, ping: null, text: "<b>A day passes (#2 scores recover).</b> Vesper's score drifts back toward 0.50 while Vesper is available. A bad day isn't permanent." },
       { acc: 0.66, ping: "taken", text: "<b>Vesper takes pings again.</b> Each one taken adds +0.08, and Vesper climbs the list." },
-      { acc: 0.82, ping: null, text: "<b>Two weeks later.</b> Vesper is back near the top and back to about 12 pings a week, which is the brief's success measure." }
+      { acc: 0.82, ping: null, text: "<b>Two weeks later.</b> <i>(Illustrative.)</i> Vesper is back near the top and back to about 12 pings a week, which is the brief's success measure. The ping wait is still 60s, so some pings will still be missed, but a miss no longer sinks Vesper." }
     ]
   };
 
@@ -327,16 +357,28 @@
     document.getElementById("phQuiet").textContent =
       pings <= 1 ? "No pings in days. You're still marked available." : "";
 
-    // Nice to have: show the drop
+    // Handler console: always visible
+    document.getElementById("consoleStatus").innerHTML =
+      "<b>Vesper</b> · Available · #" + (pos + 1) + " of " + list.length + " · " + (pings <= 1 ? "0–1" : "~" + pings) + " pings this week";
+
+    // Must-have: launch-day notice (fix mode, first step, before any try-it action)
+    const launch = mode === "fix" && step === 0 && log.length === 0;
+    const n = document.getElementById("phNotice"), cl = document.getElementById("consoleLaunch"), cd = document.getElementById("consoleText");
+    cl.classList.toggle("show", launch);
+    if (launch) {
+      cl.innerHTML = "<b>Rook update:</b> Vesper's routing priority was reset today, together with Farlight, The Undertow and Meteor Mite. Missed pings now cost much less. Contact: Rook support.";
+    }
+
+    // Nice to have: show the drop (never on launch day)
     const nice = document.getElementById("nice").checked;
-    const dropped = pos >= 3;
-    const n = document.getElementById("phNotice"), c = document.getElementById("console");
-    n.classList.toggle("show", nice && dropped);
-    c.classList.toggle("show", nice && dropped);
-    if (nice && dropped) {
+    const dropped = pos >= 3 && !launch && (mode === "today" || acc < 0.5);
+    n.className = "notice" + (launch ? " info show" : (nice && dropped ? " show" : ""));
+    cd.classList.toggle("show", nice && dropped);
+    if (launch) {
+      n.innerHTML = "<b>Rook update:</b> we changed how missed pings count, and reset your place in the list today. This wasn't caused by anything you did. Questions: your handler or Rook support.";
+    } else if (nice && dropped) {
       n.innerHTML = "<b>Heads up:</b> missed pings this week have lowered your place in the list. You may be offered fewer callouts. Taking the next ping helps.";
-      document.getElementById("consoleText").innerHTML =
-        "<b>Vesper</b> has dropped to #" + (pos + 1) + " of " + list.length + " for nearby callouts, mostly from missed pings. Expected pings this week: " + (pings <= 1 ? "0–1" : "~" + pings) + ".";
+      cd.innerHTML = "<span class=\"tag later\">later</span> <b>Vesper</b> has dropped to #" + (pos + 1) + " of " + list.length + " for nearby callouts, mostly from missed pings. Expected pings this week: " + (pings <= 1 ? "0–1" : "~" + pings) + ".";
     }
 
     document.getElementById("log").innerHTML = log.slice(0, 12).map(l => "<li>" + l + "</li>").join("");
