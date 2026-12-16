@@ -19,14 +19,32 @@ GitHub.
 
 ### 1.
 
+lets start module 6
+
 ### 2.
 
+lets take a look at what we've built thoughtout this course module 1 to module 5, what is a generic skill we can create and i can leverage to go from idea to artifact with all the underlying gates we established here (e.g. context building through some kind of interview cycle., pulling in data, crafting hypothesis, decision brief, prototype, ect). interview me until you are confident on my ask.
+
 ### 3.
+
+lets start Module 6 lab A
+
+### 4.
+
+lets start module 6 Lab B
+
+### 5.
+
+suggest to me what is best to answer "I would send back ___ first, because ___"
+
+### 6.
+
+capture the shorter version answer and help me commit to my main
 
 ---
 
 ## What I found
 
-**Lab A, the skill:** My skill checks ___, and on my director brief it flagged ___.
+**Lab A, the skill:** My skill checks Rook briefs against 8 points (decision and owner, still current, evidence and labels, scope and success, customer point of view, confidentiality, Rook terms, one page) using rook-wiki and rook-database as sources, and on my director brief it flagged an unsupported "Fact" ("Wen flagged this in 2019"; the code's TODO names nobody), data that ends 6 Sep without saying so, and routing priority mixed up with the recent acceptance score (verdict: Send back).
 
 **Lab B, the schedule:** I would send back **Requisition Approval Chains** first, because it's locked into 4.3 and would add a second approval step to a queue customers already say is too slow.

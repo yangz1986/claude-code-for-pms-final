@@ -27,6 +27,22 @@ write me a brief for VEsper on the solution we propose to fix the problem caused
 
 build a clickable prototype following the brief.md.
 
+### 4.
+
+recap what i have done until today and whats is next
+
+### 5.
+
+not yet. please show the prototype that we created
+
+### 6.
+
+I want you to play the role of the top 5 heroes and handlers that are using rook. I want them to provide feedback on the prototype. As they are providing feedback i want hero and handler to execute their review using different models (opus, sonnet, haiku) until they are aligned and then come back to me with a prioritised list of improvements we should make to the prototype before we can actually share with the team and customers. Let me know if you have any questions before proceeding
+
+### 7.
+
+push to the main
+
 ---
 
 ## What I found
